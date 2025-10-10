@@ -1,74 +1,162 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Administration</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      line-height: 1.6;
-      margin: 0;
-      padding: 1em; /* approximately the width of an 'm' */
-      background-color: #f9f9f9;
-      color: #333;
-    }
-
-    h1, h2 {
-      margin-top: 1em;
-      margin-bottom: 0.5em;
-    }
-
-    ul {
-      padding-left: 1.2em;
-      margin-top: 0;
-    }
-
-    li {
-      margin-bottom: 0.75em;
-    }
-
-    .back-button {
-      display: block;
-      margin: 2em auto 0 auto;
-      padding: 0.75em 1.5em;
-      background-color: #007BFF;
-      color: white;
-      border: none;
-      border-radius: 5px;
-      font-size: 1em;
-      cursor: pointer;
-      text-align: center;
-    }
-
-    .back-button:hover {
-      background-color: #0056b3;
-    }
-  </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Administration</title>
 </head>
 <body>
-  <h1>Administration</h1>
-  <p>
-    C'est ici que vous créez et supprimez des listes de magasins ou des listes générales. Les listes peuvent représenter plus qu’un simple magasin.
-    Une fois un magasin créé, vous pouvez le sélectionner puis créer des catégories.
-    Les catégories ont plusieurs fonctions : elles peuvent indiquer l’emplacement précis d’un article dans un magasin de bricolage, par exemple, ou tout autre commerce avec des emplacements spécifiques.
-    Vous pouvez aussi les utiliser pour définir l’ordre de collecte des articles en ajoutant un numéro devant le nom de la catégorie — par exemple, "01 Légumes", où la catégorie est triée d’abord numériquement, puis alphabétiquement.
-    Dans ce panneau d’administration, vous pouvez aussi renommer les catégories.
-    Dans cette version, il n’est pas possible de modifier les noms des magasins ou des listes.
-  </p>
-  <h2>Fonctionnalités d'administration disponibles :</h2>
-  <ul>
-    <li><strong>Ajouter un magasin</strong><br>Ajoute un magasin ou simplement une liste, selon votre besoin</li>
-    <li><strong>Supprimer un magasin</strong><br>Supprime le magasin sélectionné, avec ses articles et catégories</li>
-    <li><strong>Exporter</strong><br>Exporte toute la base de données, y compris les quantités, textes, prix, catégories et magasins</li>
-    <li><strong>Importer</strong><br>Opposé de l’exportation, s’applique à toutes les données</li>
-  </ul>
-  <p><strong>Sélectionner un magasin</strong> (à faire en haut), ensuite vous pouvez :</p>
-  <ul>
-    <li><strong>Ajouter une catégorie</strong><br>Les catégories aident à localiser les articles ou à indiquer leur emplacement</li>
-    <li><strong>Supprimer une catégorie</strong><br>Supprime la catégorie et les articles qu’elle contient</li>
-    <li><strong>Modifier une catégorie</strong><br>Renomme la catégorie</li>
-  </ul>
-  <button class="back-button" onclick="history.back()">Retour</button>
+
+<p><b>Administration</b></p>
+
+<p>
+C'est ici que vous déterminez quels magasins ou éléments doivent contenir vos données et vos listes.
+</p>
+<p>
+Si le point de départ est un magasin où vous faites vos courses, vous pouvez créer des <b>catégories</b> qui vous offrent<br>
+soit une façon de parcourir le magasin afin de ne pas avoir à vous déplacer d'avant en arrière plus<br>
+que strictement nécessaire. Autrement dit, optimisez le temps que vous passez à traverser le magasin.
+</p>
+<p>
+Cela peut aussi être simplement une sorte de regroupement d'articles. Ce sera un peu la même chose, mais<br>
+cela restera une manière de créer une vue d'ensemble de vos achats.<br>
+De nombreux magasins, supermarchés et magasins de bricolage ont souvent des emplacements de stands et d'étagères qui<br>
+peuvent être utilisés pour votre catégorie.
+</p>
+<p>
+Une façon de forcer un ordre spécifique pour votre catégorie serait d'utiliser un numéro à deux chiffres<br>
+devant votre catégorie, comme par exemple :
+</p>
+Catégorie :<br>
+01 Légumes<br>
+02 Pain
+<p>
+Vous ne pouvez <b>pas modifier le nom / l'élément du magasin</b>. Cela n'est pas implémenté comme une possibilité dans cette<br>
+version.<br>
+Vous pouvez <b>modifier la catégorie / l'élément</b> en appuyant sur l'élément dans la liste.
+</p>
+
+<p>
+Si vous <b>supprimez un magasin / élément</b>, qui est l'élément principal de cette structure de données, alors<br>
+<b>toutes les données de cet élément</b> (c'est-à-dire les articles et les catégories) seront supprimées. Si vous appuyez<br>
+sur supprimer, vous serez averti et pourrez annuler.<br>
+Si vous supprimez une <b>catégorie</b> dans un magasin, vous supprimez également <b>tous les articles de cette catégorie</b>. Ici, la<br>
+même chose s'applique, vous pouvez annuler avant de supprimer.<br>
+Si vous supprimez, les données sont <b>définitivement perdues</b>.
+</p>
+
+<p>
+Cette APP a été créée avec l'intention de faire une APP de courses, mais elle peut aussi<br>
+être bonne pour d'autres choses où vous avez besoin de listes. Cela peut être des listes de cadeaux et/ou les listes dites<br>
+de tâches à faire (To Do).
+</p>
+
+<p>
+Vous devez être conscient qu'une APP PWA comme celle-ci sera souvent liée à un<br>
+navigateur. Pour les téléphones intelligents, il y a cette relation :
+<ul>
+  <li><b>Android</b> = Navigateur Chrome</li>
+  <li><b>iPhone</b> = Navigateur Safari</li>
+  <li><b>Windows</b> = Navigateur Edge, et pour certains, cela peut aussi être le navigateur Chrome</li>
+</ul>
+</p>
+
+<p>
+Pour les tablettes et les ordinateurs standard :
+<ul>
+  <li><b>Linux</b> = Navigateur Chrome</li>
+  <li><b>Mac</b> = Navigateur Safari</li>
+  <li><b>Windows</b> = Navigateur Edge, et pour certains, cela peut aussi être le navigateur Chrome</li>
+  <li><b>Tablette Android</b> = Navigateur Chrome</li>
+  <li><b>iPad</b> = Navigateur Safari</li>
+</ul>
+</p>
+
+<p>
+Pourquoi devriez-vous en être conscient ? Eh bien, si vous <b>supprimez toutes les données de cache (Cache Data)</b> du<br>
+navigateur concerné, <b>vos données dans cette APP pourraient également disparaître</b>. Par conséquent, vous pouvez<br>
+bien sûr faire une <b>sauvegarde des données</b> en <b>exportant</b> les données et en effectuant ensuite une<br>
+<b>importation</b>, après avoir supprimé les données de cache. Ce n'est pas quelque chose que l'on fait, à moins que l'on<br>
+rencontre des problèmes avec des sites Web qui ne fonctionnent pas comme d'habitude. Dans ce cas, il peut être<br>
+nécessaire de supprimer les données de cache. Vous devez donc vous en souvenir avant de supprimer<br>
+les données de cache. Mais c'est rarement quelque chose que l'on fait.
+</p>
+
+<p><b>Voici un aperçu des boutons qui se trouvent ici dans l'administration des données et de la langue :</b></p>
+<p>
+Tout en haut, nous retrouvons les mêmes éléments que dans le module principal de l'APP.
+</p>
+
+<p>
+Les boutons et champs de texte suivants sont :
+</p>
+<p>
+Un <b>sélecteur de magasin / élément</b>. S'il n'y a rien à sélectionner, vous passez au champ suivant. Ici,<br>
+vous pouvez taper un nom de magasin ou un élément, puis appuyer sur <b>ajouter magasin</b>.<br>
+Le bouton juste à droite de celui-ci permet de <b>supprimer le magasin ou l'élément</b> à nouveau. C'est le<br>
+magasin / élément sélectionné qui est supprimé. Ici, vous devez vous rappeler que tout ce que cet élément<br>
+contient (articles et catégories) sera supprimé. Il vous sera demandé de confirmer la suppression.
+</p>
+
+<p>
+Ensuite, il y a une ligne avec trois boutons : <b>exportation, langue et importation</b>.<br>
+<ul>
+  <li>L'<b>Exportation</b> est utilisée pour extraire les données de cette APP. Elles sont générées sous forme de fichier store.json.<br>
+    Les données ne disparaissent pas de l'APP lors de cette opération.</li>
+  <li>Si vous effectuez une <b>importation</b> d'un autre fichier store.json, il écrasera les données de cette APP.</li>
+  <li>Vous pouvez choisir la <b>langue</b> avec le bouton du milieu. Il y a un total de 7 langues qui peuvent être sélectionnées.</li>
+</ul>
+</p>
+
+<p>
+Juste en dessous, il y a un champ de saisie pour indiquer un <b>nouveau nom de catégorie ou d'élément</b>. Lorsque<br>
+le champ est rempli et qu'un magasin / élément parent a été sélectionné, la catégorie peut<br>
+être enregistrée. Elle sera alors visible dans la liste sous le bouton.
+</p>
+<p>
+Sous ce bouton d'ajout se trouve un <b>bouton de retour</b>. Il vous ramène au module principal de cette APP.
+</p>
+<p>
+La liste juste en dessous est la liste des éléments / catégories qui se trouvent dans chaque élément principal /<br>
+magasin.<br>
+En appuyant sur un élément / une catégorie, vous pouvez <b>modifier le nom</b> de l'élément et appuyer sur<br>
+le <b>bouton de mise à jour</b>, qui s'appelait auparavant ajouter.
+</p>
+<p>
+Tout à droite se trouve un <b>bouton rouge de suppression</b>. Il supprime l'élément et le contenu de cet élément.<br>
+Vous serez averti que vous êtes sur le point de supprimer l'élément avec toutes les données sous cet<br>
+élément, afin que vous puissiez annuler.
+</p>
+
+<p>
+Notez que l'on alterne beaucoup entre <b>magasin / catégorie / élément</b>. C'est parce que cela peut tout aussi<br>
+bien être l'un ou l'autre, il est donc entièrement facultatif de choisir comment vous appelez ces<br>
+”éléments“. Cela rend également cette APP plus utilisable, même s'il peut y avoir des<br>
+restrictions.
+</p>
+
+<p>
+Lorsque vous avez créé un élément dans ce module, et que vous appuyez ensuite sur le bouton de retour, vous devez<br>
+appuyer sur le <b>bouton de rechargement</b> en haut (le petit cercle avec flèche), afin que les<br>
+nouvelles données soient chargées.
+</p>
+
+<p><b>Aperçu rapide de ce qui peut être fait dans ce module :</b></p>
+Fonctions d'administration disponibles :
+<ul>
+  <li><b>Ajouter magasin</b> : Ajoute un magasin ou simplement une liste, selon le besoin.</li>
+  <li><b>Supprimer magasin</b> : Supprime le magasin sélectionné ainsi que les articles et les catégories.</li>
+  <li><b>Exporter</b> : Exporte toute la base de données, incl. quantités, texte d'article, prix, catégories et magasins.</li>
+  <li><b>Importer</b> : L'inverse de l'exportation, s'applique à toutes les données.</li>
+</ul>
+Sélectionnez magasin (fait en haut), ensuite vous pouvez :
+<ul>
+  <li><b>Ajouter catégorie</b> : Les catégories aident à trouver des articles ou à indiquer leur emplacement.</li>
+  <li><b>Supprimer catégorie</b> : Supprime la catégorie et ses articles.</li>
+  <li><b>Modifier catégorie</b> : Renomme la catégorie.</li>
+</ul>
+
+<button onclick="history.back()">⬅️ Retour</button>
+
 </body>
 </html>

@@ -1,74 +1,162 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Administration</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      line-height: 1.6;
-      margin: 0;
-      padding: 1em; /* approximately the width of an 'm' */
-      background-color: #f9f9f9;
-      color: #333;
-    }
-
-    h1, h2 {
-      margin-top: 1em;
-      margin-bottom: 0.5em;
-    }
-
-    ul {
-      padding-left: 1.2em;
-      margin-top: 0;
-    }
-
-    li {
-      margin-bottom: 0.75em;
-    }
-
-    .back-button {
-      display: block;
-      margin: 2em auto 0 auto;
-      padding: 0.75em 1.5em;
-      background-color: #007BFF;
-      color: white;
-      border: none;
-      border-radius: 5px;
-      font-size: 1em;
-      cursor: pointer;
-      text-align: center;
-    }
-
-    .back-button:hover {
-      background-color: #0056b3;
-    }
-  </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hallinta</title>
 </head>
 <body>
-  <h1>Hallinta</h1>
-  <p>
-    Täällä voit luoda ja poistaa kauppalistoja tai yleisiä listoja. Listat voivat edustaa muutakin kuin kauppaa.
-    Kun olet luonut kaupan, voit valita sen ja luoda kategorioita.
-    Kategoriat palvelevat useita tarkoituksia; ne voivat näyttää tuotteen tarkan sijainnin esimerkiksi rautakaupassa tai muussa kaupassa.
-    Voit myös käyttää niitä määrittämään ostojärjestystä lisäämällä numeron kategorianimen eteen — esimerkiksi "01 Vihannekset", jolloin kategoriat järjestetään ensin numeroiden mukaan ja sitten aakkosittain.
-    Tässä hallintapaneelissa voit myös nimetä kategoriat uudelleen.
-    Tässä versiossa et voi muokata kaupan tai listan nimiä.
-  </p>
-  <h2>Saatavilla olevat hallintaominaisuudet:</h2>
-  <ul>
-    <li><strong>Lisää kauppa</strong><br>Lisää kaupan tai pelkän listan tarpeen mukaan</li>
-    <li><strong>Poista kauppa</strong><br>Poistaa valitun kaupan, sen tuotteet ja kategoriat</li>
-    <li><strong>Vie</strong><br>Vie koko tietokannan, mukaan lukien määrät, tuotteet, hinnat, kategoriat ja kaupat</li>
-    <li><strong>Tuo</strong><br>Vastakohta viennille, koskee kaikkea dataa</li>
-  </ul>
-  <p><strong>Valitse kauppa</strong> (tehdään ylhäällä), sitten voit:</p>
-  <ul>
-    <li><strong>Lisää kategoria</strong><br>Kategoriat auttavat löytämään tuotteet tai niiden sijainnin</li>
-    <li><strong>Poista kategoria</strong><br>Poistaa kategorian ja siihen liittyvät tuotteet</li>
-    <li><strong>Muokkaa kategoriaa</strong><br>Uudelleennimeää kategorian</li>
-  </ul>
-  <button class="back-button" onclick="history.back()">Takaisin</button>
+
+<p><b>Hallinta</b></p>
+
+<p>
+Täällä määritellään, mitkä kaupat tai elementit sisältävät tietosi ja listasi.
+</p>
+<p>
+Jos lähtökohtana on kauppa, jossa asioit, voit luoda <b>kategorioita</b>, jotka joko antavat<br>
+sinulle tavan kulkea kaupan läpi siten, että sinun ei tarvitse liikkua edestakaisin enempää<br>
+kuin on ehdottoman välttämätöntä. Eli optimoida aika, jonka tarvitset kaupan läpikäymiseen.
+</p>
+<p>
+Se voi olla myös vain eräänlainen tuotteiden ryhmittely. Se on hieman sama asia, mutta<br>
+antaa silti tavan luoda yleiskuvan ostoksistasi.<br>
+Monilla kaupoilla, supermarketeilla ja rautakaupoilla on usein hylly- ja telinepaikkoja, joita<br>
+voit käyttää kategoriassasi.
+</p>
+<p>
+Yksi tapa pakottaa tietty järjestys kategoriaasi olisi käyttää kaksinumeroista<br>
+numeroa kategorian edessä, kuten esimerkiksi:
+</p>
+Kategoria:<br>
+01 Vihannekset<br>
+02 Leipä
+<p>
+Et voi <b>muokata kaupan nimeä / elementtiä</b>. Sitä ei ole tehty mahdolliseksi tässä<br>
+versiossa.<br>
+Voit <b>muokata kategoriaa / elementtiä</b> painamalla listan elementtiä.
+</p>
+
+<p>
+Jos <b>poistat kaupan / elementin</b>, joka on siis tämän tietorakenteen pääelementti, niin<br>
+<b>kaikki tiedot siinä elementissä</b> (eli tuotteet ja kategoriat) poistetaan. Jos painat<br>
+poista, sinua varoitetaan ja voit perua toiminnon.<br>
+Jos poistat <b>kategorian</b> kaupasta, poistat myös <b>kaikki tuotteet kyseisessä kategoriassa</b>. Tässä pätee<br>
+sama, voit perua ennen kuin poistat.<br>
+Jos poistat, data on <b>lopullisesti poissa</b>.
+</p>
+
+<p>
+Tämä SOVELLUS on tehty lähtökohtana ostossovelluksen tekeminen, mutta se voi siis myös<br>
+olla hyvä muihin tarkoituksiin, joissa tarvitaan listoja. Nämä voivat olla lahja- ja/tai ns.<br>
+Tehtävälistoja (To Do -listoja).
+</p>
+
+<p>
+Sinun tulee olla tietoinen siitä, että tällainen PWA-SOVELLUS on usein sidottu<br>
+selaimeen. Älypuhelimille on tämä yhteys:
+<ul>
+  <li><b>Android</b> = Chrome selain</li>
+  <li><b>iPhone</b> = Safari selain</li>
+  <li><b>Windows</b> = Edge selain, ja joillekin se voi olla myös Chrome selain</li>
+</ul>
+</p>
+
+<p>
+Tableteille ja standarditietokoneille:
+<ul>
+  <li><b>Linux</b> = Chrome selain</li>
+  <li><b>Mac</b> = Safari selain</li>
+  <li><b>Windows</b> = Edge selain, ja joillekin se voi olla myös Chrome selain</li>
+  <li><b>Android tabletti</b> = Chrome selain</li>
+  <li><b>iPad</b> = Safari selain</li>
+</ul>
+</p>
+
+<p>
+Miksi tästä sitten pitäisi olla tietoinen? No, jos <b>poistat kaiken välimuistidatan (Cache Data)</b><br>
+kyseisestä selaimesta, <b>voi tietosi tässä SOVELLUKSESSA myös kadota</b>. Siksi voit<br>
+tietysti tehdä <b>varmuuskopion tiedoista</b> <b>viemällä (eksportera)</b> tiedot ja sen jälkeen tekemällä<br>
+<b>tuonnin (import)</b>, sen jälkeen kun olet poistanut välimuistitiedot. Tätä ei tehdä, ellet<br>
+koe ongelmia verkkosivujen kanssa, jotka eivät toimi kuten niiden pitäisi. Silloin voi olla<br>
+tarpeen poistaa välimuistitiedot. Joten tämä on muistettava, ennen kuin suoritat välimuistidatan<br>
+poiston. Mutta se on siis harvoin jotain, mitä tehdään.
+</p>
+
+<p><b>Tässä on katsaus nappeihin, jotka ovat tässä tietojen ja kielen hallinnassa:</b></p>
+<p>
+Aivan ylhäältä löydämme samat asiat kuin SOVELLUKSEN päämoduulissa.
+</p>
+
+<p>
+Seuraavat napit ja tekstikentät ovat:
+</p>
+<p>
+<b>Kauppa / elementti valitsin</b>. Jos ei ole mitään valittavaa, siirrytään seuraavaan kenttään. Tässä<br>
+voit kirjoittaa kaupan nimen tai elementin, ja sen jälkeen painaa <b>lisää kauppa</b>.<br>
+Nappi heti sen oikealla puolella antaa sinun <b>poistaa kaupan tai elementin</b> uudelleen. Se on<br>
+valittu kauppa / elementti, joka poistetaan. Tässä on muistettava, että kaikki, mitä tämä elementti<br>
+sisältää (varat ja kategoriat) poistetaan. Sinua pyydetään vahvistamaan poisto.
+</p>
+
+<p>
+Sitten on rivi kolmella napilla: <b>vienti (export), kieli (språk) ja tuonti (import)</b>.<br>
+<ul>
+  <li><b>Vienti (Export)</b>: Käytetään tietojen ulos vetämiseen tästä SOVELLUKSESTA. Se tulee ulos store.json-tiedostona.<br>
+    Tiedot eivät katoa SOVELLUKSESTA tämän toimenpiteen aikana.</li>
+  <li>Jos teet <b>tuonnin (import)</b> toisesta store.json-tiedostosta, se korvaa tiedot tässä SOVELLUKSESSA.</li>
+  <li>Voit valita <b>kielen (språk)</b> keskimmäisellä napilla. Valittavissa on yhteensä 7 kieltä.</li>
+</ul>
+</p>
+
+<p>
+Heti niiden alla on kirjoituskenttä <b>uuden kategorian tai elementin nimen</b> ilmoittamiseksi. Kun<br>
+kenttä on täytetty ja on valittu ylätason kauppa / elementti, kategoria voidaan<br>
+tallentaa. Se näkyy sitten listassa napin alla.
+</p>
+<p>
+Tämän lisää-napin alla on <b>takaisin-nappi</b>. Se vie sinut takaisin tämän SOVELLUKSEN päämoduuliin.
+</p>
+<p>
+Lista heti alla on lista niistä elementeistä / kategorioista, jotka ovat kussakin pääelementissä /<br>
+kaupassa.<br>
+Painamalla elementtiä / kategoriaa voi <b>muuttaa nimen</b> elementille ja painaa<br>
+<b>päivitä-nappia</b>, joka aiemmin oli nimeltään lisää.
+</p>
+<p>
+Aivan oikealla on <b>punainen poista-nappi</b>. Se poistaa elementin ja tämän elementin sisällön.<br>
+Sinua varoitetaan, että olet poistamassa elementin kaikkine tietoineen tämän<br>
+elementin alta, joten voit perua.
+</p>
+
+<p>
+Huomaa, että <b>kaupan / kategorian / elementin</b> välillä vaihdellaan paljon. Se johtuu siitä, että se<br>
+voi yhtä hyvin olla jompikumpi, joten on täysin valinnaista, mitä näitä<br>
+”elementtejä” kutsutaan. Se tekee myös tästä SOVELLUKSESTA monipuolisemman, vaikka siinä varmasti voi olla<br>
+rajoituksia.
+</p>
+
+<p>
+Kun olet luonut elementin tässä moduulissa ja painat sitten takaisin-nappia, sinun on<br>
+pakko painaa <b>lataa uudelleen -nappia</b> yläosassa (pieni ympyrä ja nuoli), jotta<br>
+uudet tiedot ladataan.
+</p>
+
+<p><b>Nopea yleiskatsaus siitä, mitä tässä moduulissa voidaan tehdä:</b></p>
+Käytettävissä olevat hallintatoiminnot:
+<ul>
+  <li><b>Lisää kauppa</b>: Lisää kaupan tai vain listan, tarpeen mukaan.</li>
+  <li><b>Poista kauppa</b>: Poistaa valitun kaupan sekä varat ja kategoriat.</li>
+  <li><b>Vie (Export)</b>: Vie koko tietokannan, sis. määrät, tuotetekstit, hinnat, kategoriat ja kaupat.</li>
+  <li><b>Tuo (Import)</b>: Vastaa vientiä, koskee kaikkia tietoja.</li>
+</ul>
+Valitse kauppa (tehdään ylhäällä), sitten voit:
+<ul>
+  <li><b>Lisää kategoria</b>: Kategorioiden avulla löydät tuotteita tai ilmoitat niiden sijainnin.</li>
+  <li><b>Poista kategoria</b>: Poistaa kategorian ja sen tuotteet.</li>
+  <li><b>Muokkaa kategoriaa</b>: Nimeää kategorian uudelleen.</li>
+</ul>
+
+<button onclick="history.back()">⬅️ Takaisin</button>
+
 </body>
 </html>

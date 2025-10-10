@@ -1,3 +1,20 @@
+/*
+This file is part of Indkøbs App - Denne app er kun på dansk her lige nu.
+Copyright (C) 2025 Rikard Svenningsen
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program. If not, see <https://www.gnu.org/licenses/>.
+*/
 body .heading{
   font-family: sans-serif;
   padding: 10px;
@@ -84,14 +101,15 @@ ul {
   margin-top: 8px;
 }
 
+/* 🌟 Korrigeret li for swipe-funktionalitet og reduceret margin 🌟 */
 li {
   background: #fff;
-  margin: 5px 0;
-  padding: 6px;
+  margin: 3px 0; /* Afstand mellem vare-sæt */
+  padding: 0px; 
   border-radius: 4px;
-  font-size: 0.7rem;
-  display: flex;
-  flex-direction: column;
+  font-size: 0.7rem; /* Sikrer at tekststørrelsen er fastsat */
+  position: relative; 
+  overflow: hidden; 
 }
 
 li.checked .item-name {
@@ -99,9 +117,42 @@ li.checked .item-name {
   opacity: 0.6;
 }
 
-.top-line {
+/* 🌟 Korrigeret: containeren der flyttes. Sikrer kompakt visning. 🌟 */
+.item-content {
+  padding: 6px; /* Padding indeni elementet */
+  display: flex;
+  flex-direction: column; 
+  width: 100%;
+  /* FJERNEDE height: 100%; da det kan skabe problemer med flex-layout */
+  background: #fff; 
+  position: relative;
+  z-index: 2; 
+  transition: transform 0.3s ease-out; 
+}
+
+/* 🌟 NY STIL: Slet-baggrunden 🌟 */
+.delete-background {
+  position: absolute;
+  top: 0;
+  right: 0; 
+  bottom: 0;
+  width: 100px; 
+  background-color: #f44336; 
+  color: white;
   display: flex;
   align-items: center;
+  justify-content: flex-end; 
+  padding-right: 15px;
+  font-weight: bold;
+  z-index: 1;
+  cursor: pointer;
+}
+
+
+/* VIGTIGT: Sætter align-items: center for at holde alt på top-linjen kompakt */
+.top-line {
+  display: flex;
+  align-items: center; /* Sætter vertikal justering til midten */
   gap: 5px;
 }
 
@@ -125,35 +176,24 @@ li.checked .item-name {
   cursor: pointer;
 }
 
-.del-btn {
-  flex: 0 0 15%;
-  max-width: 15%;
-  font-size: 0.6rem;
-  padding: 6px 0;
-  background-color: #f44336;
-  border: none;
-  border-radius: 4px;
-  color: white;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+/* 🌟 NY STIL: Definer bredde og udseende for Pris Input i top-linjen 🌟 */
+.top-line input[type="text"] {
+    width: 80px; 
+    text-align: right;
+    font-size: 0.7rem; 
+    padding: 4px; 
 }
 
+
+/* Bottom-linjen indeholder nu kun kategorien */
 .bottom-line {
   font-size: 0.6rem;
   color: #555;
   margin-top: 2px;
   display: flex;
-  justify-content: space-between;
   align-items: center;
 }
 
-.bottom-line input {
-  width: 80px;
-  font-size: 0.6rem;
-  text-align: right;
-}
 
 .right-buttons {
   display: flex;
@@ -161,9 +201,12 @@ li.checked .item-name {
   justify-content: flex-end;
 }
 
+/* OPDATERET: Til tre knapper, mindre størrelse */
 .right-buttons button {
-  flex: 1 0 50%;
-  max-width: 50%;
+  flex: 1 1 33.33%; 
+  max-width: 33.33%;
+  font-size: 0.6rem; 
+  padding: 4px 2px; 
 }
 
 .header-container {
@@ -190,7 +233,7 @@ li.checked .item-name {
 }
 
 .flash {
-/*  background-color: #ffffcc;
+/* background-color: #ffffcc;
   transition: background-color 2s ease-out;*/
   animation: flashHighlight 2s ease-in-out;
 }
@@ -205,3 +248,13 @@ li.checked .item-name {
   animation: flashHighlight 2s ease-in-out;
 }
 
+/* NYE: Farveklasser for kategori-knap */
+.btn-green {
+  background-color: #4CAF50 !important; /* Grøn (ON) */
+  color: white;
+}
+
+.btn-red {
+  background-color: #f44336 !important; /* Rød (OFF) */
+  color: white;
+}

@@ -43,23 +43,18 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 </head>
 <body>
     <div class="header-container">
-		<!-- ❗ Info-knap -->
 		<button class="info-btn" onclick="window.location.href='about_' + currentLang + '.html'">❗</button>
 
-		<!-- 🔄 Reload-ikon venstre -->
 		<button class="reload-btn" onclick="hardReload()" style="background: white; border: none; width: 40px; padding: 0; cursor: pointer;">
 			<img src="reload.png" alt="Reload" class="icon">
 		</button>
 
-		<!-- Overskrift som h1 -->
 		<h1 id="heading" data-i18n="Heading" style="margin: 0 10px;">Shopping List</h1>
 
-		<!-- 🔄 Reload-ikon højre -->
 		<button class="reload-btn" onclick="hardReload()" style="background: white; border: none; width: 40px; padding: 0; cursor: pointer;">
 			<img src="reload.png" alt="Reload" class="icon">
 		</button>
 
-		<!-- ❓ Hjælp-knap -->
 		<button class="help-btn" onclick="window.location.href='helpind_' + currentLang + '.html'">❓</button>
     </div>
 
@@ -84,6 +79,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
         </select>
         <div class="right-buttons">
             <button id="manageBtn" onclick="window.location.href='categories.html'" data-i18n="Manage">Manage</button>
+            <button id="toggleCategoryBtn" onclick="toggleCategoryDisplay()"></button>
             <button id="toggleZeroBtn" onclick="toggleAndTranslate()" data-i18n="Hide 0">Hide 0</button>
         </div>
     </div>

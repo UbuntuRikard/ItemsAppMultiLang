@@ -20,7 +20,12 @@ let stores = JSON.parse(localStorage.getItem("stores")) || [];
 let selectedStore = localStorage.getItem("selectedStore") || "";
 let editingItem = null;
 let lastFocusedId = null;
-window.zeroMode = 0;
+
+// Global Standardværdier (fallback for uspecificerede butikker)
+// VIGTIGT: Disse fungerer som global default, hvis en butik IKKE har settings
+window.zeroMode = 0; // Default er 'Hide 0'
+window.showCategory = JSON.parse(localStorage.getItem("showCategory")) !== false; // Bibehold den gamle globale default for showCategory
+
 
 const storeSelect = document.getElementById("storeSelect");
 const numberInput = document.getElementById("itemNumber");
@@ -31,53 +36,220 @@ const list = document.getElementById("list");
 const totalDiv = document.getElementById("total");
 const addBtn = document.getElementById("addBtn");
 const toggleZeroBtn = document.getElementById("toggleZeroBtn");
+const toggleCategoryBtn = document.getElementById("toggleCategoryBtn");
 
 
 function saveStores() {
   localStorage.setItem("stores", JSON.stringify(stores));
 }
+window.saveStores = saveStores;
+
 
 function getCurrentStore() {
   return stores.find(s => s.name === selectedStore);
 }
+window.getCurrentStore = getCurrentStore;
+
+// ⭐ FOKUS: Denne funktion skal sikre korrekt indlæsning ved butiksskift
+function loadStoreSettings() {
+    const store = getCurrentStore();
+    
+    if (!store) {
+        // Hvis ingen butik er valgt, nulstiller vi UI-filteret og bruger de globale defaults
+        filterSelect.value = "";
+        window.zeroMode = 0; // Global default
+        window.showCategory = JSON.parse(localStorage.getItem("showCategory")) !== false; // Global default
+        
+        // Sørg for at knap-tekster opdateres til default state
+        if (typeof toggleAndTranslate === 'function') {
+            toggleAndTranslate(true); 
+        }
+        if (typeof updateCategoryButtonState === 'function') {
+            updateCategoryButtonState();
+        }
+        return;
+    }
+    
+    // 1. Nulstil til globale defaults (sikkerheds-fallback)
+    window.zeroMode = 0; 
+    window.showCategory = JSON.parse(localStorage.getItem("showCategory")) !== false;
+    filterSelect.value = ""; 
+
+    // 2. Hvis settings-objektet eksisterer i butikken, overskriv defaults
+    if (store.settings) {
+        // Opdater window-variablerne og UI-elementet med butiksindstillingerne
+        window.zeroMode = store.settings.zeroMode;
+        window.showCategory = store.settings.showCategory; 
+        filterSelect.value = store.settings.filterCategory || "";
+    }
+    
+    // 3. Opdater UI-elementer (knapper og filter options)
+    if (typeof renderCategoryOptions === 'function') {
+        // Denne funktion sikrer, at filterSelect får de korrekte muligheder og den korrekte valgte værdi
+        renderCategoryOptions();
+    }
+    if (typeof toggleAndTranslate === 'function') {
+        // Opdaterer knapteksten for zeroMode uden at kalde renderList
+        toggleAndTranslate(true); 
+    }
+    
+    // Gen-render listen
+    renderList(); 
+}
+window.loadStoreSettings = loadStoreSettings;
+
+
+// ⭐ NY FUNKTION: Gemmer alle aktuelle indstillinger for den valgte butik (Atomisk Lagring)
+function saveSettings(keyToUpdate, value) {
+    const store = getCurrentStore();
+    if (!store) return;
+
+    // Lazy Initialization: Hvis settings mangler, opretter vi dem nu med de aktuelle globale værdier
+    if (!store.settings) {
+        store.settings = {
+            // Bruger de aktuelle globale værdier, som er opdateret FØR denne kald
+            zeroMode: window.zeroMode, 
+            showCategory: window.showCategory,
+            filterCategory: filterSelect.value || ""
+        };
+    }
+
+    // Opdater den specifikke værdi, der blev ændret
+    if (keyToUpdate) {
+        store.settings[keyToUpdate] = value;
+    }
+    
+    // Gem hele stores-objektet
+    saveStores();
+}
+window.saveSettings = saveSettings;
+
 
 function changeStore() {
   selectedStore = storeSelect.value;
   localStorage.setItem("selectedStore", selectedStore);
-  renderCategoryOptions();
-  renderList();
+  
+  // VIGTIGT: Fjerner renderCategoryOptions herfra, da den kaldes i loadStoreSettings
+  
+  loadStoreSettings(); // ⭐ Indlæs butiksindstillinger når butik skiftes
 }
+window.changeStore = changeStore;
+
+
 function toggleCheck(item) {
   item.checked = !item.checked;
   saveStores();
   renderList();
 }
+window.toggleCheck = toggleCheck;
 
 function deleteItem(cat, itemId) {
   cat.items = cat.items.filter(i => i.id !== itemId);
   saveStores();
   renderList();
 }
+window.deleteItem = deleteItem;
 
-function toggleZeroVisibility() {
-  zeroMode = (zeroMode + 1) % 3;
-  const labels = ["Hide 0", "Only 0", "Show all"];
-  toggleZeroBtn.textContent = labels[zeroMode];
-  renderList();
+
+// ⭐ OPDATERET FUNKTION: Tænder/slukker for kategori-visning - bruger saveSettings
+function toggleCategoryDisplay() {
+    const store = getCurrentStore();
+    if (!store) return; 
+    
+    // Opdater den globale variabel FØR lagring
+    window.showCategory = !window.showCategory;
+    
+    // Gem den nye indstilling, som også initialiserer settings, hvis det mangler
+    saveSettings('showCategory', window.showCategory);
+    
+    updateCategoryButtonState();
+    renderList();
 }
+window.toggleCategoryDisplay = toggleCategoryDisplay;
+
+// NY FUNKTION: Opdaterer knap farve/tekst
+function updateCategoryButtonState() {
+  // Bruger window.showCategory
+  const currentState = window.showCategory; 
+
+  if (toggleCategoryBtn && typeof translations !== 'undefined' && typeof currentLang !== 'undefined') {
+    const translationKey = translations?.[currentLang]?.shop?.["Select category"] || "Select category";
+    // Forsøger at få det sidste ord (fx "Kategori" fra "Vælg kategori")
+    const buttonText = translationKey.split(' ').pop() || "Kategori"; 
+
+    toggleCategoryBtn.textContent = buttonText;
+    
+    // Sætter farveklasse
+    if (currentState) {
+      toggleCategoryBtn.classList.add("btn-green"); 
+      toggleCategoryBtn.classList.remove("btn-red");
+    } else {
+      toggleCategoryBtn.classList.add("btn-red"); 
+      toggleCategoryBtn.classList.remove("btn-green");
+    }
+  } else if (toggleCategoryBtn) {
+      // Fallback hvis translations ikke er indlæst endnu
+      toggleCategoryBtn.textContent = currentState ? "Kategori" : "Kategori";
+      if (currentState) {
+        toggleCategoryBtn.classList.add("btn-green"); 
+        toggleCategoryBtn.classList.remove("btn-red");
+      } else {
+        toggleCategoryBtn.classList.add("btn-red"); 
+        toggleCategoryBtn.classList.remove("btn-green");
+      }
+  }
+}
+window.updateCategoryButtonState = updateCategoryButtonState;
+
+// ⭐ OPDATERET: Opdater filterkategori valg for at gemme indstillingen - bruger saveSettings
+filterSelect.onchange = () => {
+    // Gem den nye indstilling, som også initialiserer settings, hvis det mangler
+    saveSettings('filterCategory', filterSelect.value);
+    renderList();
+};
+
+
+// =================================================================
+// FUNKTION: Opdaterer kun totalen, IKKE listen (Nødvendigt for Pris-fiks)
+// =================================================================
+function updateTotalDisplay() {
+    const store = getCurrentStore();
+    if (!store) {
+        totalDiv.textContent = `${translations?.[currentLang]?.shop?.["Total"] || "Total"}: 0.00 ${translations?.[currentLang]?.shop?.["£"] || "kr"}`;
+        return;
+    }
+    
+    let total = 0;
+    
+    store.categories.forEach(cat => {
+        cat.items.forEach(item => {
+            if (item.checked && item.price) {
+                // Brug parseFloat med '.' som decimaltegn for beregning
+                total += parseFloat(item.price.replace(",", ".")) * parseInt(item.number);
+            }
+        });
+    });
+
+    // Brug toFixed(2) og erstat '.' med ',' for visning
+    totalDiv.textContent = (translations?.[currentLang]?.shop?.["Total"] || "Total") + ": " + total.toFixed(2).replace(".", ",") + " " + (translations?.[currentLang]?.shop?.["£"] || "kr");
+}
+window.updateTotalDisplay = updateTotalDisplay;
+
 
 function renderList() {
 	if (!selectedStore) {
-	  list.innerHTML = `<li>${translations[currentLang].shop["Select store"] || "Select a store"}</li>`;
-	  totalDiv.textContent = `${translations[currentLang].shop["Total"] || "Total"}: 0.00 ${translations[currentLang].shop["£"] || "kr"}`;
+	  list.innerHTML = `<li>${translations?.[currentLang]?.shop?.["Select store"] || "Select a store"}</li>`;
+	  updateTotalDisplay();
+	  updateCategoryButtonState(); // Sætter knap-status til default
 	  return;
 	}
 
   list.innerHTML = "";
   const store = getCurrentStore();
-  const selectedCategory = filterSelect.value;
-  let total = 0;
-
+  
+  // Sikker læsning af filterkategori fra den indlæste state (enten fra settings eller default)
+  const selectedCategory = store.settings?.filterCategory || filterSelect.value;
+  
   const categories = store.categories.slice().sort((a, b) => a.name.localeCompare(b.name));
 
   [false, true].forEach(checkedState => {
@@ -86,16 +258,24 @@ function renderList() {
         cat.items
           .filter(item => item.checked === checkedState)
           .filter(item => {
+            // Bruger window.zeroMode, som er opdateret fra butiksindstillingen (eller global default)
             const qty = parseInt(item.number);
-            return zeroMode === 0 ||
-              (zeroMode === 1 && qty !== 0) ||
-              (zeroMode === 2 && qty === 0);
+            return window.zeroMode === 0 || 
+              (window.zeroMode === 1 && qty !== 0) ||
+              (window.zeroMode === 2 && qty === 0);
           })
           .sort((a, b) => a.name.localeCompare(b.name))
           .forEach(item => {
             const li = document.createElement("li");
+            // Tilføj li-styling for at sikre kompakt linjehøjde
+            li.style.fontSize = "0.7rem";
+            li.style.borderRadius = "4px";
+
             if (item.checked) li.classList.add("checked");
 
+            const itemContent = document.createElement("div"); 
+            itemContent.className = "item-content";
+            
             const top = document.createElement("div");
             top.className = "top-line";
 
@@ -107,77 +287,215 @@ function renderList() {
             numberSpan.textContent = item.number;
             numberSpan.dataset.id = item.id;
             numberSpan.tabIndex = 0;
-            numberSpan.onclick = () => editItem(item, cat);
+            numberSpan.onclick = () => { if (typeof editItem === 'function') editItem(item, cat); };
 
             const nameSpan = document.createElement("span");
             nameSpan.className = "item-name";
             nameSpan.textContent = item.name;
-            nameSpan.onclick = () => toggleCheck(item);
+            nameSpan.onclick = () => toggleCheck(item); 
 
             itemLine.append(numberSpan, nameSpan);
-
-            const delBtn = document.createElement("button");
-            delBtn.className = "del-btn";
-            // skal sprog justeres
-            delBtn.textContent = translations[currentLang].shop["Delete"] || "Delete";
-            delBtn.onclick = (e) => {
-              e.stopPropagation();
-              deleteItem(cat, item.id);
-            };
-
-            top.append(itemLine, delBtn);
-
-            const bottom = document.createElement("div");
-            bottom.className = "bottom-line";
-
-            const catSpan = document.createElement("span");
             
-            catSpan.textContent = `${translations[currentLang].shop["Category:"] || "Category"} ${cat.name}`;
-
+            // PRICE INPUT PÅ TOP-LINJEN
             const priceInput = document.createElement("input");
             priceInput.type = "text";
 			
-            priceInput.placeholder = translations[currentLang].shop["Price"] || "Price";
+            priceInput.placeholder = translations?.[currentLang]?.shop?.["Price"] || "Price";
             priceInput.value = item.price || "";
+            
+            // GEMMER DATA NÅR FOKUS MISTES
             priceInput.onchange = (e) => {
               let price = parseFloat(e.target.value.replace(",", "."));
-              item.price = isNaN(price) ? "" : price.toFixed(2).replace(".", ",");
+              // Gemmer altid med komma for visning, men bruger punktum for beregning internt
+              item.price = isNaN(price) ? "" : price.toFixed(2).replace(".", ","); 
               saveStores();
-              renderList();
+              updateTotalDisplay(); 
+            };
+            
+            priceInput.onfocus = (e) => {
+                e.stopPropagation(); 
+                e.target.focus(); 
+                setTimeout(() => e.target.select(), 0);
+            };
+            
+            priceInput.onclick = (e) => {
+                e.stopPropagation();
+                e.target.focus(); 
+                setTimeout(() => e.target.select(), 0);
             };
 
-            bottom.append(catSpan, priceInput);
-            li.append(top, bottom);
+
+            // Håndter Enter-tasten
+            priceInput.onkeydown = (e) => {
+                e.stopPropagation(); 
+                
+                if (e.key === 'Enter') {
+                    e.preventDefault(); 
+                    e.target.value = item.price; // Sætter værdien til den gemte (format med komma)
+                    e.target.blur(); 
+                    updateTotalDisplay(); 
+                }
+            };
+
+            top.append(itemLine, priceInput); 
+            itemContent.append(top); 
+            
+            // BETINGET VISNING AF KATEGORILINJEN (Bruger window.showCategory)
+            if (window.showCategory) { 
+                const bottom = document.createElement("div");
+                bottom.className = "bottom-line";
+
+                const catSpan = document.createElement("span");
+                
+                catSpan.textContent = `${translations?.[currentLang]?.shop?.["Category:"] || "Category"} ${cat.name}`;
+                
+                bottom.append(catSpan); 
+                
+                itemContent.append(bottom); 
+            }
+
+            // SLET-BAGGRUND
+            const deleteBackground = document.createElement("div");
+            deleteBackground.className = "delete-background";
+            deleteBackground.textContent = translations?.[currentLang]?.shop?.["Delete"] || "Delete";
+            deleteBackground.onclick = (e) => {
+                e.stopPropagation(); 
+                deleteItem(cat, item.id);
+            };
+
+            // SAML ELEMENTET
+            li.append(deleteBackground, itemContent); 
             li.querySelector(".item-number").dataset.id = item.id;
+            
+            // INITIALISER SWIPE-LOGIKKEN
+            setupSwipe(li, itemContent, cat, item);
+            
             list.appendChild(li);
 
 			if (lastFocusedId) {
 			  requestAnimationFrame(() => {
 				const focusedItem = document.querySelector(`[data-id="${lastFocusedId}"]`);
 				if (focusedItem) {
-				  const parentLi = focusedItem.closest("li"); // 🔹 Find det overordnede <li> element
+				  const parentLi = focusedItem.closest("li"); 
 				  if (parentLi) {
-					parentLi.classList.add("flash"); // 🔥 Flash hele elementet
+					parentLi.classList.add("flash"); 
 					parentLi.scrollIntoView({ behavior: "smooth", block: "center" });
 
-					// 🔹 Fjern flash-effekten efter 2 sekunder
 					setTimeout(() => parentLi.classList.remove("flash"), 2000);
 				  }
 				}
 
-				// 🔹 Nulstil lastFocusedId, så det ikke husker det længere
 				lastFocusedId = null;
 			  });
 			}
 
-            if (item.checked && item.price) {
-              total += parseFloat(item.price.replace(",", ".")) * parseInt(item.number);
-            }
           });
       }
     });
   });
 
-	totalDiv.textContent = (translations[currentLang].shop["Total"] || "Total") + ": " + total.toFixed(2).replace(".", ",") + " " + (translations[currentLang].shop["£"] || "kr");
+	updateTotalDisplay(); 
+    updateCategoryButtonState();
 }
+window.renderList = renderList;
 
+// =================================================================
+// SWIPE-TIL-SLET FUNKTION (Mus & Touch)
+// =================================================================
+let startX = 0;
+let deltaX = 0;
+let isDragging = false; 
+const SWIPE_THRESHOLD = 80;
+
+function setupSwipe(listItem, contentElement, cat, item) {
+    
+    const resetPosition = () => {
+        contentElement.style.transition = 'transform 0.3s ease-out';
+        contentElement.style.transform = 'translateX(0px)';
+        deltaX = 0;
+        isDragging = false;
+        document.removeEventListener('mousemove', onMouseMove);
+        document.removeEventListener('mouseup', onMouseUp);
+    };
+
+    const onStart = (clientX, eventType) => {
+        if (event.target.tagName === 'INPUT') return; 
+        startX = clientX;
+        deltaX = 0;
+        isDragging = true;
+        contentElement.style.transition = 'none'; 
+        
+        if (eventType === 'mousedown') {
+            document.addEventListener('mousemove', onMouseMove);
+            document.addEventListener('mouseup', onMouseUp);
+        }
+    };
+
+    const onMove = (clientX) => {
+        if (!isDragging) return;
+        
+        deltaX = clientX - startX;
+
+        if (deltaX < 0) {
+            contentElement.style.transform = `translateX(${deltaX}px)`;
+        } else if (contentElement.style.transform !== 'translateX(0px)') {
+            contentElement.style.transform = `translateX(0px)`;
+        }
+    };
+
+    const onEnd = () => {
+        if (!isDragging) return;
+        
+        document.removeEventListener('mousemove', onMouseMove);
+        document.removeEventListener('mouseup', onMouseUp);
+        
+        if (deltaX < -SWIPE_THRESHOLD) {
+            contentElement.style.transition = 'transform 0.3s ease-out';
+            contentElement.style.transform = `translateX(-100px)`; 
+        } else {
+            resetPosition();
+        }
+        isDragging = false;
+        deltaX = 0;
+    };
+
+
+    // === Touch Event Handlers (Mobil) ===
+    contentElement.addEventListener('touchstart', (e) => onStart(e.touches[0].clientX, 'touchstart'), { passive: true });
+    contentElement.addEventListener('touchmove', (e) => onMove(e.touches[0].clientX), { passive: true });
+    contentElement.addEventListener('touchend', onEnd);
+
+
+    // === Mouse Event Handlers (Desktop) ===
+    contentElement.addEventListener('mousedown', (e) => {
+        if (e.button !== 0) return; 
+        e.preventDefault(); 
+        onStart(e.clientX, 'mousedown');
+    });
+
+    const onMouseMove = (e) => onMove(e.clientX);
+    const onMouseUp = onEnd;
+    
+    
+    // Lukker swipe ved klik på item-name
+    listItem.addEventListener('click', (e) => {
+        if (contentElement.style.transform !== 'translateX(0px)' && contentElement.style.transform !== '' && e.target.className.includes("item-name")) {
+             resetPosition();
+             e.stopPropagation();
+        }
+    });
+    
+    const nameSpan = contentElement.querySelector('.item-name');
+    if (nameSpan) {
+        const originalToggleCheck = nameSpan.onclick;
+        nameSpan.onclick = (e) => {
+            if (contentElement.style.transform === 'translateX(0px)' || contentElement.style.transform === '') {
+                originalToggleCheck(e);
+            } else {
+                e.stopPropagation(); 
+                resetPosition(); 
+            }
+        };
+    }
+}
+window.setupSwipe = setupSwipe;

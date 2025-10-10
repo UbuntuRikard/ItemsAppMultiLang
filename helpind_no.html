@@ -1,129 +1,132 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="no">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Shopping App</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      margin: 1em;
-      background-color: #f9f9f9;
-      color: #333;
-      line-height: 1.6;
-    }
-    h1, h2 {
-      color: #005f73;
-      margin-top: 1.5em;
-    }
-    p {
-      margin-bottom: 1em;
-    }
-    .section {
-      margin-bottom: 1.5em;
-    }
-
-    /* 20% REDUCERET AFSTAND FOR CATEGORIES */
-    .categories {
-      background: #eef;
-      padding: 8px; /* fra 10px → 20% mindre */
-      border-left: 4px solid #0077aa;
-      white-space: pre-line;
-      margin-top: 0.4em; /* fra 0.5em → 20% mindre */
-      line-height: 1.28; /* fra 1.6 → 20% mindre */
-      font-size: 0.95em; /* let kompakt */
-    }
-
-    ul {
-      list-style: disc;
-      padding-left: 1em; /* lidt mindre venstre margen */
-      margin-top: 0.4em; /* fra 0.5em → 20% mindre */
-      line-height: 1.28; /* mere kompakt listevisning */
-    }
-
-    button {
-      display: block;
-      width: 100%;
-      margin-top: 3em;
-      padding: 15px;
-      font-size: 16px;
-      background-color: #0077aa;
-      color: white;
-      border: none;
-      border-radius: 8px;
-      cursor: pointer;
-    }
-    button:hover {
-      background-color: #005f73;
-    }
-  </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopping App</title>
 </head>
 <body>
-  <h3>Handleapp</h3>
 
-  <div class="section">
-    <p>Med denne handleappen kan du lage handlelister, huskelister og lageroversikter.</p>
+<p><b>Handle-app</b></p>
+<p>
+Denne APP-en er laget som et <b>hjelpemiddel / huskelapp</b> for å handle i<br>
+supermarkedet. Det har vist seg at den også kan brukes til mye annet.
+</p>
+<p>
+Den kan også brukes til andre huske-/listeformål. Det kan være varer man har i sitt<br>
+hjem, og hvor de befinner seg i husstanden, samt hvor mye det er av denne varen.<br>
+Det kunne også være en liste over hva du har i fryseren, eller i skapene dine.
+</p>
+<p>
+Med denne handle-appen kan du opprette <b>handlelister, huskelister, lagerlister, idélister, og ønskelister</b>.
+</p>
+<p>
+Du kan <b>ikke søke</b> i listen. Det er derfor listen kan styres med en <b>kategori</b>. På den måten<br>
+blir ikke listen for lang og uoversiktlig. Du kan enkelt ha 10 til 15 elementer i hver<br>
+kategori og fortsatt ha oversikt. Selv om man ikke bruker prisfeltet, kan man likevel<br>
+markere et element som utført. Når man gjør det, forsvinner elementet nederst på listen.
+</p>
+<p>
+Man kan <b>”slå av” visning av kategori</b>, slik at listen vises uten kategori, og<br>
+blir derfor også mer ”kompakt”. Kategorien brukes fortsatt til å organisere listen.<br>
+Når man trykker på knappen ”kategori” blir knappen rød, og kategorien vises ikke.
+</p>
+<p>
+Det er <b>ingen begrensning</b> på hvor mange elementer det kan være i listen,<br>
+akkurat som det heller ikke er begrensning på hvor mange kategorier eller butikker<br>
+(navngitte lister du har).
+</p>
 
-    <p>For en handleliste:<br>
-    Opprett en butikk og legg til kategorier via administrasjonspanelet (mer om dette under "Administrasjon").</p>
+<p><b>Beskrivelse av denne app-ens hovedmodul:</b></p>
+<p>
+Helt øverst, i midten, er navnet på appen. På høyre og venstre side er det to knapper på hver side:
+</p>
+<ul>
+  <li><b>på venstre side er det:</b>
+    <ul>
+      <li><b>!</b> - Dette er om denne app-en.</li>
+      <li><b>Liten sirkel med pil</b> - Den laster inn APPs data på nytt.</li>
+    </ul>
+  </li>
+  <li><b>På høyre side er det:</b>
+    <ul>
+      <li><b>Sirkel for gjeninnlasting av data</b>.</li>
+      <li><b>?</b> - Dette er hjelp til denne app-ens hovedfunksjon (denne teksten her).</li>
+    </ul>
+  </li>
+</ul>
 
-    <p>Kategorier hjelper deg å navigere effektivt i butikken, slik at du slipper å gå frem og tilbake unødvendig.</p>
+<p>
+Rett under er det en <b>velgerfunksjon</b>. Som handle-app vil det være <b>butikk</b>. Brukes den til andre huske-/listeformål, vil dette være <b>hovedelement</b>, der all data er lagret under.
+</p>
+<p>
+Rett under igjen er det to skrivefelt. Det første er et <b>antall</b> (heltall mellom 0 og 999).<br>
+Rett til høyre for antall er det plass til en <b>varetekst</b>. Her er det i utgangspunktet ingen<br>
+begrensning, annet enn hva man selv synes er praktisk.
+</p>
+<p>
+Rett derunder er det igjen en velgerfunksjon, det skal forstås som <b>kategori</b>, ved bruk som<br>
+handle-APP. Hvis du bruker den som huske-/liste-app, kan det oppfattes som et grupperings-element.
+</p>
+<p>
+Under her igjen er det en <b>legg til-knapp</b>, den har for øvrig to funksjoner. Normalt vil det<br>
+være legg til, men det kan også være <b>oppdater</b> endringer.
+</p>
+<p><i>Dette var beskrivelsen av de egentlige inndatafeltene, med unntak av prisfeltene.</i></p>
 
-    <p>For å komme i gang med lister, gå til "Administrasjon".</p>
+<p>
+Deretter kommer den egentlige visningen av listen. Første knapp er imidlertid <b>”administrer”</b>, den knappen<br>
+kommer vi til som det siste.
+</p>
+<p>
+Den midterste knappen bestemmer om kategorien skal vises i listen under, <b>grønn</b> betyr at<br>
+kategorien vises, <b>rød</b> betyr at den ikke vises.
+</p>
+<p>
+Rett under dem er det igjen en <b>valg-liste-knapp</b>. Her kan man velge hvilken kategori som<br>
+skal vises. Det kan velges <b>alle kategorier</b> eller bare én av dem.
+</p>
+<p>
+Rett herunder står det <b>total</b>. Her vil det være et tall som er summen av antall varer og deres pris,<br>
+når varen altså blir markert ved trykk på varenavn (eller element). Her skal man være<br>
+oppmerksom på at alle varer telles sammen, hvis alle kategorier er valgt, eller kun<br>
+den kategorien som vises.
+</p>
+<p>
+Når en vare (element) er markert, forsvinner den ned i bunnen av listen, inntil alle<br>
+varer (elementer) er markert. Totalprisen bestemmes selvfølgelig av antall og stykkpris<br>
+per antall og aktiveres først ved markering.
+</p>
+<p>
+Man kan <b>slette</b> en vare/et element fra listen ved å <b>sveipe til venstre ca. ¼</b>, så kommer<br>
+det en rød slett-knapp.
+</p>
+<p>
+Man kan <b>redigere</b> i listen, hvis man trykker på feltet med <b>antall</b>. Når man gjør det,<br>
+hopper elementet opp i toppen, der alle felter kan endres, <b>med unntak av prisen</b>.<br>
+Det vil si at man kan endre antall, teksten og hvilken kategori dette elementet skal tilhøre.<br>
+Deretter trykker man på <b>oppdater-knappen</b>, som før het legg til.
+</p>
+<p>
+Prissporing er valgfri, men nyttig for budsjettering. Hvis den brukes korrekt, gir<br>
+appen et presist estimat av kostnadene.
+</p>
+<p>
+APP-en <b>husker innstillingene dine</b> som du sist har brukt for din valgte butikk, hjemme<br>
+lager, eller hva du nå har kalt det styrende elementet.
+</p>
+<p>
+Når du har listen med vare/elementer, har du mulighet til å angi en <b>pris</b> for<br>
+varen/elementet. Står det en pris fra før, vil den være markert slik at den automatisk<br>
+blir overskrevet med en ny pris du så kan taste inn.
+</p>
+<p>
+Den siste knappen som ikke er beskrevet, er <b>”administrasjon”</b>. Når man trykker på den<br>
+knappen, skifter man over til administrasjon av data og språk. Lukk denne siden og velg<br>
+knappen og se hjelpen (<b>?</b>) for den funksjonen.
+</p>
 
-    <p>For å organisere handleløypa di, legg et nummer foran kategorinavnet. Listen sorteres etter kategorirekkefølge, slik at du får en logisk rekkefølge for handelen:</p>
+<button onclick="history.back()">⬅️ Tilbake</button>
 
-    <h4>Kategorier:</h4>
-    <div class="categories">
-      01 Brød<br>
-      01 Grønnsaker<br>
-      02 Ferskt kjøtt (ikke frossent)
-    </div>
-
-    <p>Handler du i en jernvarehandel, kan det se slik ut:</p>
-
-    <h4>Kategorier:</h4>
-    <div class="categories">
-      01 Elektriske artikler<br>
-      02 Rørdeler<br>
-      03 Verktøy
-    </div>
-
-    <p>Du kan også holde oversikt over hva du har hjemme i fryseren, matskapet eller boden.<br>
-    Opprett en butikk som heter "Hjemmelager".</p>
-
-    <h4>Kategorier:</h4>
-    <div class="categories">
-      Fryser<br>
-      Matskap<br>
-      Vaskerom
-    </div>
-  </div>
-
-  <div class="section">
-    <p>Du kan redigere en vare ved å trykke på mengdefeltet. Da flyttes varen, mengden og kategorien til redigeringsfeltet øverst. Endre mengde, varenavn eller velg en annen kategori. Når du er ferdig, trykker du på oppdateringsknappen.</p>
-
-    <p>For å legge til en vare, må du fylle ut mengde, varenavn og kategori. Pris kan ikke legges til ennå.</p>
-
-    <p>Setter du mengde til 0, fungerer listen som en huskeliste. Du kan justere hva som vises:</p>
-
-    <ul>
-      <li>Vis alle varer</li>
-      <li>Skjul varer med mengde 0</li>
-      <li>Vis kun varer med mengde 0</li>
-    </ul>
-
-    <p>Legger du til mengde for en vare i "0"-listen, flyttes den til den vanlige listen.</p>
-
-    <p>Du kan legge inn en pris; hvis du kun skriver et helt tall, vil det automatisk bli formatert som “.00”.</p>
-
-    <p>Hvis en vare har både pris og mengde, kan du trykke på varenavnet for å markere den som kjøpt – den flyttes da nederst på listen. Totalprisen oppdateres mens du handler. Negative priser (f.eks. pant) støttes også.</p>
-
-    <p>Prisregistrering er valgfritt, men nyttig for budsjett. Riktig brukt gir appen deg et nøyaktig kostnadsoverslag.</p>
-
-    <p>Viser du kun én kategori, telles bare varer i denne kategorien med i totalsummen.</p>
-  </div>
-
-  <button onclick="history.back()">⬅️ Tilbake</button>
 </body>
 </html>

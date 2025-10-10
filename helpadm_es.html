@@ -1,74 +1,162 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Administration</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      line-height: 1.6;
-      margin: 0;
-      padding: 1em; /* approximately the width of an 'm' */
-      background-color: #f9f9f9;
-      color: #333;
-    }
-
-    h1, h2 {
-      margin-top: 1em;
-      margin-bottom: 0.5em;
-    }
-
-    ul {
-      padding-left: 1.2em;
-      margin-top: 0;
-    }
-
-    li {
-      margin-bottom: 0.75em;
-    }
-
-    .back-button {
-      display: block;
-      margin: 2em auto 0 auto;
-      padding: 0.75em 1.5em;
-      background-color: #007BFF;
-      color: white;
-      border: none;
-      border-radius: 5px;
-      font-size: 1em;
-      cursor: pointer;
-      text-align: center;
-    }
-
-    .back-button:hover {
-      background-color: #0056b3;
-    }
-  </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Administración</title>
 </head>
 <body>
-  <h1>Administración</h1>
-  <p>
-    Aquí puedes crear y eliminar listas de tiendas o listas generales. Las listas pueden representar más que una tienda.
-    Una vez creada una tienda, puedes seleccionarla y luego crear categorías.
-    Las categorías tienen múltiples propósitos; pueden indicar la ubicación exacta de un artículo, por ejemplo, en una ferretería o cualquier otra tienda con ubicación específica.
-    También puedes usarlas para definir el orden de recogida de los artículos, añadiendo un número antes del nombre de la categoría — por ejemplo, "01 Verduras", donde se ordenan numéricamente primero y luego alfabéticamente.
-    En este panel de administración también puedes renombrar categorías.
-    En esta versión, no puedes editar nombres de tiendas o listas.
-  </p>
-  <h2>Funciones de administración disponibles:</h2>
-  <ul>
-    <li><strong>Añadir tienda</strong><br>Añade una tienda o simplemente una lista</li>
-    <li><strong>Eliminar tienda</strong><br>Elimina la tienda seleccionada con sus artículos y categorías</li>
-    <li><strong>Exportar</strong><br>Exporta toda la base de datos, incluidas cantidades, textos, precios, categorías y tiendas</li>
-    <li><strong>Importar</strong><br>Lo contrario de exportar, aplica a todos los datos</li>
-  </ul>
-  <p><strong>Seleccionar tienda</strong> (se hace arriba), luego puedes:</p>
-  <ul>
-    <li><strong>Añadir categoría</strong><br>Las categorías ayudan a encontrar artículos o indicar su ubicación</li>
-    <li><strong>Eliminar categoría</strong><br>Elimina la categoría con todos sus artículos</li>
-    <li><strong>Editar categoría</strong><br>Cambia el nombre de la categoría</li>
-  </ul>
-  <button class="back-button" onclick="history.back()">Atrás</button>
+
+<p><b>Administración</b></p>
+
+<p>
+Aquí es donde determinas qué tiendas o elementos deben contener tus datos y listas.
+</p>
+<p>
+Si el punto de partida es una tienda donde compras, puedes crear <b>categorías</b> que te proporcionen<br>
+una manera de recorrer la tienda para que no tengas que moverte de un lado a otro más<br>
+de lo estrictamente necesario. Es decir, optimizar el tiempo que necesitas para ir por la tienda.
+</p>
+<p>
+También puede ser simplemente un tipo de agrupación de artículos. Será algo parecido, pero<br>
+seguirá siendo una forma de crear una visión general de tus compras.<br>
+Muchas tiendas, supermercados y ferreterías a menudo tienen ubicaciones de estantes y pasillos que<br>
+pueden usarse para tu categoría.
+</p>
+<p>
+Una forma de forzar un orden específico en tu categoría sería usar un número de dos dígitos<br>
+delante de tu categoría, como por ejemplo:
+</p>
+Categoría:<br>
+01 Verduras<br>
+02 Pan
+<p>
+No puedes <b>editar el nombre / elemento de la tienda</b>. Esto no está implementado como una opción en esta<br>
+versión.<br>
+Puedes <b>editar la categoría / elemento</b> pulsando sobre el elemento en la lista.
+</p>
+
+<p>
+Si <b>borras una tienda / elemento</b>, que es el elemento principal en esta estructura de datos, entonces<br>
+<b>todos los datos de ese elemento</b> (es decir, artículos y categorías) serán eliminados. Si pulsas<br>
+eliminar, serás advertido y podrás arrepentirte.<br>
+Si borras una <b>categoría</b> en una tienda, también borras <b>todos los artículos de esa categoría</b>. Aquí se aplica<br>
+lo mismo, puedes arrepentirte antes de borrar.<br>
+Si borras, los datos están <b>definitivamente perdidos</b>.
+</p>
+
+<p>
+Esta APP fue creada con el punto de partida de hacer una APP de compras, pero también puede<br>
+ser buena para otras cosas donde se necesitan listas. Puede ser listas de regalos y/o las llamadas<br>
+listas de Tareas Pendientes (To Do).
+</p>
+
+<p>
+Debes tener en cuenta que una APP PWA como esta a menudo estará vinculada a un<br>
+navegador. Para los teléfonos inteligentes, existe esta relación:
+<ul>
+  <li><b>Android</b> = Navegador Chrome</li>
+  <li><b>iPhone</b> = Navegador Safari</li>
+  <li><b>Windows</b> = Navegador Edge, y para algunos también puede ser el navegador Chrome</li>
+</ul>
+</p>
+
+<p>
+Para tabletas y ordenadores estándar:
+<ul>
+  <li><b>Linux</b> = Navegador Chrome</li>
+  <li><b>Mac</b> = Navegador Safari</li>
+  <li><b>Windows</b> = Navegador Edge, y para algunos también puede ser el navegador Chrome</li>
+  <li><b>Tableta Android</b> = Navegador Chrome</li>
+  <li><b>iPad</b> = Navegador Safari</li>
+</ul>
+</p>
+
+<p>
+¿Por qué deberías prestar atención a esto? Bueno, porque si <b>borras todos los datos de caché (Cache Data)</b> del<br>
+navegador en cuestión, <b>tus datos en esta APP también pueden desaparecer</b>. Por lo tanto, puedes<br>
+por supuesto, hacer una <b>copia de seguridad de los datos</b> al <b>exportar</b> los datos y luego realizar una<br>
+<b>importación</b>, después de haber borrado los datos de caché. Esto no es algo que se haga, a menos que<br>
+experimentes problemas con sitios web que no funcionan como de costumbre. Entonces puede ser<br>
+necesario borrar los datos de caché. Así que debes recordar esto antes de ejecutar el borrado de<br>
+Datos de Caché. Pero, francamente, es raro que sea algo que se haga.
+</p>
+
+<p><b>Aquí hay un resumen de los botones que se encuentran aquí en la administración de datos e idioma:</b></p>
+<p>
+Justo en la parte superior encontramos las mismas cosas que en el módulo principal de la APP.
+</p>
+
+<p>
+Los siguientes botones y campos de texto son:
+</p>
+<p>
+Un <b>selector de tienda / elemento</b>. Si no hay nada que seleccionar, debes ir al siguiente campo. Aquí<br>
+puedes escribir un nombre de tienda o un elemento, y luego presionar <b>añadir tienda</b>.<br>
+Con el botón justo a la derecha, puedes <b>eliminar la tienda o el elemento</b> de nuevo. Es la<br>
+tienda / elemento seleccionado el que se borra. Aquí debes recordar que todo lo que este elemento<br>
+contiene (artículos y categorías) será eliminado. Se te pedirá que confirmes la eliminación.
+</p>
+
+<p>
+Luego hay una línea con tres botones: <b>exportar, idioma e importar</b>.<br>
+<ul>
+  <li><b>Exportar</b> se usa para extraer datos de esta APP. Salen como un archivo store.json.<br>
+    Los datos no desaparecen de la APP con esta operación.</li>
+  <li>Si realizas una <b>importación</b> de otro archivo store.json, este sobrescribirá los datos en esta APP.</li>
+  <li>Con el botón central puedes seleccionar el <b>idioma</b>. Hay un total de 7 idiomas que se pueden elegir.</li>
+</ul>
+</p>
+
+<p>
+Justo debajo de ellos hay un campo de escritura para introducir una <b>nueva categoría o nombre de elemento</b>. Cuando<br>
+el campo se completa, y se ha seleccionado un elemento / tienda superior, la categoría se<br>
+puede guardar. Se podrá ver en la lista debajo del botón.
+</p>
+<p>
+Debajo de este botón de añadir hay un <b>botón de volver</b>. Te lleva de vuelta al módulo principal de esta APP.
+</p>
+<p>
+La lista justo debajo es la lista de los elementos / categorías que hay en cada elemento principal /<br>
+tienda.<br>
+Al presionar sobre un elemento / categoría puedes <b>cambiar el nombre</b> del elemento y pulsar el<br>
+<b>botón de actualizar</b>, que antes se llamaba añadir.
+</p>
+<p>
+Justo a la derecha hay un <b>botón rojo de eliminar</b>. Este borra el elemento y el contenido de este elemento.<br>
+Se te advierte que estás a punto de eliminar el elemento con todos los datos debajo de este<br>
+elemento, para que puedas arrepentirte.
+</p>
+
+<p>
+Observa que se alterna mucho entre <b>tienda / categoría / elemento</b>. Esto se debe a que<br>
+puede ser igualmente uno u otro, por lo que es completamente opcional cómo se llaman estos<br>
+”elementos“. Esto también hace que esta APP sea más utilizable, aunque seguramente pueda haber<br>
+limitaciones.
+</p>
+
+<p>
+Cuando has creado un elemento en este módulo, y luego pulsas el botón de volver, tienes<br>
+que pulsar el <b>botón de recargar</b> en la parte superior (el pequeño círculo con flecha), para que<br>
+se carguen los nuevos datos.
+</p>
+
+<p><b>Resumen rápido de lo que se puede hacer en este módulo:</b></p>
+Funciones de administración disponibles:
+<ul>
+  <li><b>Añadir tienda</b>: Añade una tienda o simplemente una lista, según la necesidad.</li>
+  <li><b>Eliminar tienda</b>: Elimina la tienda seleccionada, así como los artículos y categorías.</li>
+  <li><b>Exportar</b>: Exporta toda la base de datos, incl. cantidades, texto de artículo, precios, categorías y tiendas.</li>
+  <li><b>Importar</b>: Lo opuesto a exportar, se aplica a todos los datos.</li>
+</ul>
+Selecciona tienda (se hace arriba), luego puedes:
+<ul>
+  <li><b>Añadir categoría</b>: Las categorías ayudan a encontrar artículos o a indicar su ubicación.</li>
+  <li><b>Eliminar categoría</b>: Elimina la categoría y sus artículos.</li>
+  <li><b>Editar categoría</b>: Renombra la categoría.</li>
+</ul>
+
+<button onclick="history.back()">⬅️ Volver</button>
+
 </body>
 </html>

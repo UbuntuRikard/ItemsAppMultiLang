@@ -1,74 +1,162 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="sv">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Administration</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      line-height: 1.6;
-      margin: 0;
-      padding: 1em; /* approximately the width of an 'm' */
-      background-color: #f9f9f9;
-      color: #333;
-    }
-
-    h1, h2 {
-      margin-top: 1em;
-      margin-bottom: 0.5em;
-    }
-
-    ul {
-      padding-left: 1.2em;
-      margin-top: 0;
-    }
-
-    li {
-      margin-bottom: 0.75em;
-    }
-
-    .back-button {
-      display: block;
-      margin: 2em auto 0 auto;
-      padding: 0.75em 1.5em;
-      background-color: #007BFF;
-      color: white;
-      border: none;
-      border-radius: 5px;
-      font-size: 1em;
-      cursor: pointer;
-      text-align: center;
-    }
-
-    .back-button:hover {
-      background-color: #0056b3;
-    }
-  </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Administration</title>
 </head>
 <body>
-  <h1>Administration</h1>
-  <p>
-    Här kan du skapa och ta bort butikslistor eller generella listor. Listor kan representera mer än bara en butik.
-    När du har skapat en butik kan du välja den och sedan skapa kategorier.
-    Kategorier har flera syften; de kan visa exakt var en vara finns, t.ex. i en järnaffär eller annan butik med platsbaserade placeringar.
-    Du kan också använda dem för att bestämma ordningen i vilken du samlar varor, genom att lägga till ett nummer före kategorinamnet — till exempel "01 Grönsaker", där kategorin sorteras numeriskt först och sedan alfabetiskt.
-    I detta administrationspanel kan du också byta namn på kategorier.
-    I denna version kan du inte redigera namn på butiker eller listor.
-  </p>
-  <h2>Tillgängliga administrationsfunktioner:</h2>
-  <ul>
-    <li><strong>Lägg till butik</strong><br>Lägger till en butik eller bara en lista enligt önskemål</li>
-    <li><strong>Ta bort butik</strong><br>Tar bort den valda butiken samt dess varor och kategorier</li>
-    <li><strong>Exportera</strong><br>Exporterar hela databasen inklusive mängder, text, priser, kategorier och butiker</li>
-    <li><strong>Importera</strong><br>Motsatsen till export, gäller all data</li>
-  </ul>
-  <p><strong>Välj butik</strong> (görs högst upp), sedan kan du:</p>
-  <ul>
-    <li><strong>Lägg till kategori</strong><br>Kategorier hjälper dig att hitta varor eller visa deras placering</li>
-    <li><strong>Ta bort kategori</strong><br>Tar bort kategorin och dess innehåll</li>
-    <li><strong>Redigera kategori</strong><br>Byter namn på kategorin</li>
-  </ul>
-  <button class="back-button" onclick="history.back()">Tillbaka</button>
+
+<p><b>Administration</b></p>
+
+<p>
+Det är här man bestämmer vilka butiker eller element som ska innehålla din data och dina listor.
+</p>
+<p>
+Om utgångspunkten är en butik du handlar i, kan du skapa <b>kategorier</b> som antingen ger<br>
+dig ett sätt att gå igenom butiken på, så att du inte behöver röra dig fram och tillbaka mer<br>
+än högst nödvändigt. Alltså optimera den tid du behöver för att komma igenom butiken.
+</p>
+<p>
+Det kan också bara vara en slags gruppering av varor. Det blir lite detsamma, men<br>
+fortfarande ett sätt att skapa en överblick över ditt inköp.<br>
+Många butiker, stormarknader och byggvaruhus har ofta stånd- och hyllplacering som<br>
+kan användas för din kategori.
+</p>
+<p>
+Ett sätt att tvinga fram en bestämd ordning på din kategori är att använda ett tvåsiffrigt<br>
+nummer framför din kategori som t.ex.:
+</p>
+Kategori:<br>
+01 Grönsaker<br>
+02 Bröd
+<p>
+Du kan <b>inte redigera butiks namn / element</b>. Det är inte gjort till en möjlighet i denna<br>
+version.<br>
+Du kan <b>redigera kategori / element</b> genom att trycka på elementet i listan.
+</p>
+
+<p>
+Om du <b>raderar en butik / element</b>, som alltså är huvudelementet i denna datastruktur, så<br>
+försvinner <b>all data i det elementet</b> (dvs. varor och kategorier) raderas. Om du trycker<br>
+på radera, blir du varnad och kan ångra dig.<br>
+Raderar du en <b>kategori</b> i en butik, raderar du också <b>alla varor i den kategorin</b>. Här gäller<br>
+samma sak, du kan ångra dig innan du raderar.<br>
+Om du raderar, så är datan <b>definitivt borta</b>.
+</p>
+
+<p>
+Denna APP är skapad med utgångspunkt i att göra en inköps APP, men den kan alltså också<br>
+vara bra för andra saker där man behöver listor. Det kan vara present- och/eller de så<br>
+kallade Att Göra-listorna.
+</p>
+
+<p>
+Du ska vara uppmärksam på att en PWA APP som denna ofta kommer att vara knuten till en<br>
+webbläsare. För smartphones finns det detta samband:
+<ul>
+  <li><b>Android</b> = Chrome webbläsare</li>
+  <li><b>iPhone</b> = Safari webbläsare</li>
+  <li><b>Windows</b> = Edge webbläsare, och för vissa kan det också vara Chrome webbläsare</li>
+</ul>
+</p>
+
+<p>
+För surfplatta och standarddator:
+<ul>
+  <li><b>Linux</b> = Chrome webbläsare</li>
+  <li><b>Mac</b> = Safari webbläsare</li>
+  <li><b>Windows</b> = Edge webbläsare, och för vissa kan det också vara Chrome webbläsare</li>
+  <li><b>Android surfplatta</b> = Chrome webbläsare</li>
+  <li><b>iPad</b> = Safari webbläsare</li>
+</ul>
+</p>
+
+<p>
+Varför ska man då vara uppmärksam på det? Jo, för om du <b>raderar all Cache Data</b> för<br>
+den aktuella webbläsaren, <b>kan din data i denna APP också försvinna</b>. Därför kan man<br>
+naturligtvis göra en <b>backup av data</b> genom att <b>exportera</b> data och därefter göra en<br>
+<b>import</b>, efter att man har raderat Cache data. Detta är inget man gör, om man inte<br>
+upplever problem med webbplatser som inte fungerar som de brukar. Då kan det vara<br>
+nödvändigt att radera Cache Data. Så det ska man alltså komma ihåg, innan man utför radera<br>
+Cache Data. Men det är alltså sällan det är en sak man gör.
+</p>
+
+<p><b>Här är en genomgång av de knappar som finns här i administrationen av data och språk:</b></p>
+<p>
+Högst upp hittar vi samma saker som i APP:ens huvudmodul.
+</p>
+
+<p>
+Efterföljande knappar och textfält är:
+</p>
+<p>
+En <b>butik / element väljare</b>. Om det inte finns något att välja, ska man gå till nästa fält. Här<br>
+kan man skriva ett butiks namn eller ett element, och därefter trycka <b>lägg till butik</b>.<br>
+Knappen precis till höger om den kan man <b>radera butiken eller elementet</b> igen. Det är den<br>
+valda butiken / elementet som raderas. Här ska man komma ihåg att allt vad detta element<br>
+innehåller av varor och kategorier raderas. Man blir ombedd att bekräfta raderingen.
+</p>
+
+<p>
+Så finns det en rad med tre knappar: <b>export, språk och import</b>.<br>
+<ul>
+  <li><b>Export</b> används för att dra ut data ur denna APP. Det kommer ut som en store.json fil.<br>
+    Data försvinner inte från APP:en vid denna operation.</li>
+  <li>Om du gör en <b>import</b> av en annan store.json fil, kommer den att skriva över data i denna APP.</li>
+  <li>Du kan med den mittersta knappen välja <b>språk</b>. Det finns totalt 7 språk att välja.</li>
+</ul>
+</p>
+
+<p>
+Precis under dem finns ett skrivfält för att ange en <b>ny kategori eller element namn</b>. När<br>
+fältet är ifyllt, och det för övrigt är valt en överordnad butik / element, så kan kategorin<br>
+sparas. Den kommer då att synas på listan under knappen.
+</p>
+<p>
+Under denna lägg till-knapp finns en <b>tillbaka knapp</b>. Den tar dig tillbaka till denna APP:s huvudmodul.
+</p>
+<p>
+Listan precis under är listan över de element / kategorier som finns i varje huvudelement /<br>
+butik.<br>
+Genom att trycka på ett element / kategori kan man <b>ändra namnet</b> för elementet och trycka på<br>
+<b>uppdatera knappen</b>, som tidigare hette lägg till.
+</p>
+<p>
+Helt till höger finns en <b>röd radera knapp</b>. Den raderar elementet och innehållet i detta element.<br>
+Du blir varnad om att du är på väg att radera element med all data under detta<br>
+element, så du kan ångra dig.
+</p>
+
+<p>
+Observera, det växlas mycket mellan <b>butik / kategori / element</b>. Det är för att det lika<br>
+gärna kan vara det ena eller det andra, så det är helt valfritt vad man kallar dessa<br>
+”element”. Det gör också denna APP mer användbar, även om det säkert kan finnas<br>
+begränsningar.
+</p>
+
+<p>
+När man har skapat ett element i denna modul, och sedan trycker på tillbaka-knappen, så är<br>
+man tvungen att trycka på <b>ladda om-knappen</b> i toppen (den lilla cirkeln med pil), så att den<br>
+nya datan laddas in.
+</p>
+
+<p><b>Snabb överblick över vad som kan göras i denna modul:</b></p>
+Tillgängliga administrationsfunktioner:
+<ul>
+  <li><b>Lägg till butik</b>: Lägger till en butik eller enbart en lista, beroende på behov.</li>
+  <li><b>Radera butik</b>: Raderar den valda butiken samt varor och kategorier.</li>
+  <li><b>Exportera</b>: Exporterar hela databasen, inkl. mängder, varutext, priser, kategorier och butiker.</li>
+  <li><b>Importera</b>: Motsatsen till export, gäller för all data.</li>
+</ul>
+Välj butik (görs överst), därefter kan du:
+<ul>
+  <li><b>Lägg till kategori</b>: Kategorier hjälper till att hitta varor eller ange deras placering.</li>
+  <li><b>Radera kategori</b>: Raderar kategorin och dess varor.</li>
+  <li><b>Redigera kategori</b>: Döper om kategorin.</li>
+</ul>
+
+<button onclick="history.back()">⬅️ Tillbaka</button>
+
 </body>
 </html>

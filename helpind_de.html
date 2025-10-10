@@ -1,129 +1,132 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="de">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Shopping App</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      margin: 1em;
-      background-color: #f9f9f9;
-      color: #333;
-      line-height: 1.6;
-    }
-    h1, h2 {
-      color: #005f73;
-      margin-top: 1.5em;
-    }
-    p {
-      margin-bottom: 1em;
-    }
-    .section {
-      margin-bottom: 1.5em;
-    }
-
-    /* 20% REDUCERET AFSTAND FOR CATEGORIES */
-    .categories {
-      background: #eef;
-      padding: 8px; /* fra 10px → 20% mindre */
-      border-left: 4px solid #0077aa;
-      white-space: pre-line;
-      margin-top: 0.4em; /* fra 0.5em → 20% mindre */
-      line-height: 1.28; /* fra 1.6 → 20% mindre */
-      font-size: 0.95em; /* let kompakt */
-    }
-
-    ul {
-      list-style: disc;
-      padding-left: 1em; /* lidt mindre venstre margen */
-      margin-top: 0.4em; /* fra 0.5em → 20% mindre */
-      line-height: 1.28; /* mere kompakt listevisning */
-    }
-
-    button {
-      display: block;
-      width: 100%;
-      margin-top: 3em;
-      padding: 15px;
-      font-size: 16px;
-      background-color: #0077aa;
-      color: white;
-      border: none;
-      border-radius: 8px;
-      cursor: pointer;
-    }
-    button:hover {
-      background-color: #005f73;
-    }
-  </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopping App</title>
 </head>
 <body>
-  <h3>Einkaufs-App</h3>
 
-  <div class="section">
-    <p>Mit dieser App kannst du Einkaufslisten, Erinnerungslisten und Lagerbestände erstellen.</p>
+<p><b>Einkaufs-App</b></p>
+<p>
+Diese APP wurde als <b>Hilfsmittel / Merkzettel</b> für den Einkauf im<br>
+Supermarkt erstellt. Es hat sich gezeigt, dass sie auch für vieles andere verwendet werden kann.
+</p>
+<p>
+Sie kann auch für andere Erinnerungs-/Listen-Zwecke genutzt werden. Das können Artikel sein, die man in seinem<br>
+Zuhause hat, und wo sie sich im Haushalt befinden, sowie wie viel von diesem Artikel vorhanden ist.<br>
+Es könnte auch eine Liste darüber sein, was du in deinem Gefrierschrank oder deinen Schränken hast.
+</p>
+<p>
+Mit dieser Einkaufs-App kannst du <b>Einkaufslisten, Merklisten, Lagerlisten, Ideenlisten und Wunschlisten</b> erstellen.
+</p>
+<p>
+Du kannst <b>nicht in der Liste suchen</b>. Aus diesem Grund kann die Liste über eine <b>Kategorie</b> gesteuert werden. Auf diese Weise<br>
+wird die Liste nicht zu lang und unübersichtlich. Du kannst leicht 10 bis 15 Elemente in jeder<br>
+Kategorie haben und trotzdem den Überblick behalten. Auch wenn das Preisfeld nicht verwendet wird, kann man trotzdem<br>
+ein Element als erledigt markieren. Wenn man das tut, verschwindet das Element am unteren Ende der Liste.
+</p>
+<p>
+Man kann die <b>Anzeige der Kategorie „ausschalten“</b>, dann wird die Liste ohne Kategorie angezeigt, und<br>
+wird dadurch auch ”kompakter“. Die Kategorie wird weiterhin zur Organisation der Liste verwendet.<br>
+Wenn man auf den Knopf ”Kategorie“ drückt, wird der Knopf rot, und die Kategorie wird nicht angezeigt.
+</p>
+<p>
+Es gibt <b>keine Beschränkung</b> für die Anzahl der Elemente in der Liste,<br>
+genauso wenig wie es eine Beschränkung für die Anzahl der Kategorien oder Geschäfte<br>
+(benannte Listen, die du hast) gibt.
+</p>
 
-    <p>Für eine Einkaufsliste:<br>
-    Erstelle ein Geschäft und füge Kategorien über das Verwaltungsmenü hinzu (mehr dazu unter "Verwaltung").</p>
+<p><b>Beschreibung des Hauptmoduls dieser App:</b></p>
+<p>
+Ganz oben, in der Mitte, steht der Name der App. Auf der rechten und linken Seite befinden sich je zwei Knöpfe:
+</p>
+<ul>
+  <li><b>auf der linken Seite sind:</b>
+    <ul>
+      <li><b>!</b> - Das ist über diese App.</li>
+      <li><b>Kleiner Kreis mit Pfeil</b> - Er lädt die Daten der APP neu.</li>
+    </ul>
+  </li>
+  <li><b>Auf der rechten Seite sind:</b>
+    <ul>
+      <li><b>Kreis zum Neuladen der Daten</b>.</li>
+      <li><b>?</b> - Das ist Hilfe zur Hauptfunktion dieser App (dieser Text hier).</li>
+    </ul>
+  </li>
+</ul>
 
-    <p>Kategorien helfen dir, dich effizient durch das Geschäft zu bewegen, ohne doppelt zu laufen.</p>
+<p>
+Direkt darunter ist eine <b>Wählfunktion</b>. Als Einkaufs-App ist es das <b>Geschäft</b>. Wird sie für andere Merkzettel-/Listen-Zwecke verwendet, ist dies das <b>Hauptelement</b>, unter dem alle Daten gespeichert sind.
+</p>
+<p>
+Direkt darunter befinden sich wieder zwei Schreibfelder. Das erste ist eine <b>Anzahl</b> (ganze Zahl zwischen 0 und 999).<br>
+Direkt rechts neben der Anzahl ist Platz für einen <b>Artikeltext</b>. Hier gibt es im Grunde genommen keine<br>
+Beschränkung, außer was man selbst für praktisch hält.
+</p>
+<p>
+Direkt darunter ist wieder eine Wählfunktion, die als <b>Kategorie</b> zu verstehen ist, bei Verwendung als<br>
+Einkaufs-APP. Wenn du sie als Merk-/Listen-App verwendest, kann sie als Gruppierungselement aufgefasst werden.
+</p>
+<p>
+Darunter befindet sich wieder ein <b>Hinzufügen-Knopf</b>, der übrigens zwei Funktionen hat. Normalerweise ist es<br>
+Hinzufügen, aber es kann auch <b>Änderungen aktualisieren</b> sein.
+</p>
+<p><i>Dies war die Beschreibung der eigentlichen Eingabefelder, mit Ausnahme der Preisfelder.</i></p>
 
-    <p>Um mit Listen zu beginnen, gehe zu „Verwaltung“.</p>
+<p>
+Danach kommt die eigentliche Anzeige der Liste. Der erste Knopf ist jedoch <b>”Verwalten“</b>, zu diesem Knopf<br>
+kommen wir als letztes.
+</p>
+<p>
+Der mittlere Knopf bestimmt, ob die Kategorie in der Liste darunter angezeigt werden soll, <b>grün</b> bedeutet, dass<br>
+die Kategorie angezeigt wird, <b>rot</b> bedeutet, dass sie nicht angezeigt wird.
+</p>
+<p>
+Direkt darunter ist wieder ein <b>Auswahllisten-Knopf</b>. Hier kann man wählen, welche Kategorie<br>
+angezeigt werden soll. Es können <b>alle Kategorien</b> oder nur eine davon ausgewählt werden.
+</p>
+<p>
+Direkt darunter steht <b>Gesamt</b>. Hier wird eine Zahl stehen, die die Summe der Anzahl der Artikel und ihres Preises ist,<br>
+wenn der Artikel durch Drücken auf den Artikelnamen (oder das Element) markiert wird. Hier muss man<br>
+beachten, dass alle Artikel zusammengezählt werden, wenn alle Kategorien ausgewählt sind, oder nur<br>
+die Kategorie, die angezeigt wird.
+</p>
+<p>
+Wenn ein Artikel (Element) markiert ist, verschwindet er an das Ende der Liste, bis alle<br>
+Artikel (Elemente) markiert sind. Der Gesamtpreis wird natürlich durch die Anzahl und den Stückpreis<br>
+pro Anzahl bestimmt und wird erst bei Markierung aktiviert.
+</p>
+<p>
+Man kann einen Artikel/ein Element aus der Liste <b>löschen</b>, indem man <b>etwa ¼ nach links wischt</b>, dann erscheint<br>
+ein roter Löschknopf.
+</p>
+<p>
+Man kann die Liste <b>bearbeiten</b>, wenn man auf das Feld mit der <b>Anzahl</b> drückt. Wenn man das tut,<br>
+springt das Element nach oben, wo alle Felder geändert werden können, <b>mit Ausnahme des Preises</b>.<br>
+Das bedeutet, dass man die Anzahl, den Text und die Kategorie, zu der dieses Element gehören soll, ändern kann.<br>
+Danach drückt man auf den <b>Aktualisieren-Knopf</b>, der vorher Hinzufügen hieß.
+</p>
+<p>
+Die Preisverfolgung ist optional, aber nützlich für die Budgetierung. Wenn sie korrekt angewendet wird, liefert die<br>
+App eine präzise Schätzung der Kosten.
+</p>
+<p>
+Die APP <b>merkt sich deine Einstellungen</b>, die du zuletzt für dein gewähltes Geschäft, dein Heim-<br>
+lager, oder wie du das steuernde Element auch genannt hast, verwendet hast.
+</p>
+<p>
+Wenn du die Liste mit Artikeln/Elementen hast, hast du die Möglichkeit, einen <b>Preis</b> für<br>
+den Artikel/das Element anzugeben. Wenn bereits ein Preis vorhanden ist, wird dieser markiert, sodass er automatisch<br>
+mit einem neuen Preis, den du dann eingeben kannst, überschrieben wird.
+</p>
+<p>
+Der letzte Knopf, der nicht beschrieben wurde, ist <b>”Verwaltung“</b>. Wenn man auf diesen<br>
+Knopf drückt, wechselt man zur Verwaltung von Daten und Sprache. Schließe diese Seite und wähle<br>
+den Knopf und sieh dir die Hilfe (<b>?</b>) für diese Funktion an.
+</p>
 
-    <p>Um deine Einkaufstour zu strukturieren, füge eine Zahl vor dem Kategorienamen hinzu. Die Liste wird dann in dieser Reihenfolge sortiert:</p>
+<button onclick="history.back()">⬅️ Zurück</button>
 
-    <h4>Kategorien:</h4>
-    <div class="categories">
-      01 Brot<br>
-      01 Gemüse<br>
-      02 Frischfleisch (nicht tiefgefroren)
-    </div>
-
-    <p>Für einen Baumarkt:</p>
-
-    <h4>Kategorien:</h4>
-    <div class="categories">
-      01 Elektroartikel<br>
-      02 Sanitärbedarf<br>
-      03 Werkzeuge
-    </div>
-
-    <p>Du kannst auch den Bestand zu Hause verfolgen, z. B. im Gefrierschrank oder der Vorratskammer.<br>
-    Erstelle ein Geschäft mit dem Namen „Haushaltsinventar“.</p>
-
-    <h4>Kategorien:</h4>
-    <div class="categories">
-      Gefrierschrank<br>
-      Vorratskammer<br>
-      Hauswirtschaftsraum
-    </div>
-  </div>
-
-  <div class="section">
-    <p>Du kannst einen Artikel bearbeiten, indem du auf das Mengenfeld tippst. Artikelname, Menge und Kategorie erscheinen oben zur Bearbeitung. Danach auf "Aktualisieren" tippen.</p>
-
-    <p>Zum Hinzufügen musst du Menge, Name und Kategorie angeben. Preisangaben sind zu diesem Zeitpunkt nicht möglich.</p>
-
-    <p>Wenn die Menge auf 0 steht, dient die Liste als Erinnerung. Du kannst die Anzeige filtern:</p>
-
-    <ul>
-      <li>Alle Artikel anzeigen</li>
-      <li>Artikel mit Menge 0 ausblenden</li>
-      <li>Nur Artikel mit Menge 0 anzeigen</li>
-    </ul>
-
-    <p>Wenn du eine Menge für einen Artikel in der „0“-Liste eingibst, wird dieser zur normalen Liste verschoben.</p>
-
-    <p>Gibst du einen Preis ein (ganze Zahl), wird automatisch „.00“ ergänzt.</p>
-
-    <p>Ein Artikel mit Preis und Menge kann durch Tippen als gekauft markiert werden. Er wandert ans Ende der Liste, und der Gesamtpreis wird aktualisiert. Auch negative Preise (z. B. Pfand) sind möglich.</p>
-
-    <p>Die Preisfunktion ist optional, aber hilfreich zur Budgetplanung. Bei korrekter Nutzung erhältst du eine genaue Schätzung.</p>
-
-    <p>Wenn eine bestimmte Kategorie angezeigt wird, zählen nur Artikel in dieser Kategorie zum Gesamtpreis.</p>
-  </div>
-
-  <button onclick="history.back()">⬅️ Zurück</button>
 </body>
 </html>

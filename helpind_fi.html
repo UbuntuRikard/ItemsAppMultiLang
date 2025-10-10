@@ -1,129 +1,131 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Shopping App</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      margin: 1em;
-      background-color: #f9f9f9;
-      color: #333;
-      line-height: 1.6;
-    }
-    h1, h2 {
-      color: #005f73;
-      margin-top: 1.5em;
-    }
-    p {
-      margin-bottom: 1em;
-    }
-    .section {
-      margin-bottom: 1.5em;
-    }
-
-    /* 20% REDUCERET AFSTAND FOR CATEGORIES */
-    .categories {
-      background: #eef;
-      padding: 8px; /* fra 10px → 20% mindre */
-      border-left: 4px solid #0077aa;
-      white-space: pre-line;
-      margin-top: 0.4em; /* fra 0.5em → 20% mindre */
-      line-height: 1.28; /* fra 1.6 → 20% mindre */
-      font-size: 0.95em; /* let kompakt */
-    }
-
-    ul {
-      list-style: disc;
-      padding-left: 1em; /* lidt mindre venstre margen */
-      margin-top: 0.4em; /* fra 0.5em → 20% mindre */
-      line-height: 1.28; /* mere kompakt listevisning */
-    }
-
-    button {
-      display: block;
-      width: 100%;
-      margin-top: 3em;
-      padding: 15px;
-      font-size: 16px;
-      background-color: #0077aa;
-      color: white;
-      border: none;
-      border-radius: 8px;
-      cursor: pointer;
-    }
-    button:hover {
-      background-color: #005f73;
-    }
-  </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ostossovellus</title>
 </head>
 <body>
-  <h3>Ostosohjelma</h3>
 
-  <div class="section">
-    <p>Tämän sovelluksen avulla voit luoda ostoslistoja, muistilistoja ja varastolistoja.</p>
+<p><b>Ostossovellus</b></p>
+<p>
+Tämä SOVELLUS on luotu <b>apu-/muistivälineeksi</b> ostosten tekemiseen<br>
+supermarketissa. On osoittautunut, että sitä voidaan käyttää myös moneen muuhun tarkoitukseen.
+</p>
+<p>
+Sitä voidaan käyttää myös muihin muistiinpano-/listatarkoituksiin. Nämä voivat olla tuotteita, joita sinulla on<br>
+kotona ja niiden sijainti kotitaloudessa, sekä kuinka paljon kyseistä tuotetta on.<br>
+Se voisi olla myös lista siitä, mitä sinulla on pakastimessasi tai kaapeissasi.
+</p>
+<p>
+Tämän ostossovelluksen avulla voit luoda <b>ostoslistoja, muistilistoja, varastolistoja, ideoiden listoja ja toivelistoja</b>.
+</p>
+<p>
+Et voi <b>hakea</b> listalta. Tästä syystä listaa voidaan hallita <b>kategorian</b> avulla. Tällä tavalla<br>
+lista ei tule liian pitkäksi ja sekavaksi. Voit helposti pitää 10-15 elementtiä jokaisessa<br>
+kategoriassa ja silti säilyttää yleiskuvan. Vaikka et käyttäisi hintakenttää, voit silti<br>
+merkitä elementin suoritetuksi. Kun teet sen, elementti katoaa listan alaosaan.
+</p>
+<p>
+Voit <b>”sammuttaa” kategorian näyttämisen</b>, jolloin lista näytetään ilman kategoriaa, ja<br>
+siitä tulee siten myös ”kompaktimpi”. Kategoriaa käytetään edelleen listan järjestämiseen.<br>
+Kun painat ”kategoria”-nappia, nappi muuttuu punaiseksi, eikä kategoriaa näytetä.
+</p>
+<p>
+Listassa ei ole <b>mitään rajoitusta</b> elementtien määrälle,<br>
+samoin kuin ei ole rajoitusta sillekään, kuinka monta kategoriaa tai kauppaa<br>
+(nimettyä listaa sinulla on).
+</p>
 
-    <p>Ostoslistaa varten:<br>
-    Luo kauppa ja lisää kategorioita hallintapaneelista (lisää tästä kohdassa hallinta).</p>
+<p><b>Kuvaus tämän sovelluksen päämoduulista:</b></p>
+<p>
+Aivan ylhäällä, keskellä, on sovelluksen nimi. Oikealla ja vasemmalla puolella on kaksi nappia kummallakin puolella:
+</p>
+<ul>
+  <li><b>vasemmalla puolella on:</b>
+    <ul>
+      <li><b>!</b> - Tämä on tietoa tästä sovelluksesta.</li>
+      <li><b>Pieni ympyrä ja nuoli</b> - Se lataa sovelluksen tiedot uudelleen.</li>
+    </ul>
+  </li>
+  <li><b>Oikealla puolella on:</b>
+    <ul>
+      <li><b>Ympyrä tietojen uudelleenlataamiseen</b>.</li>
+      <li><b>?</b> - Tämä on apu tähän sovelluksen päätoimintoon (tämä teksti tässä).</li>
+    </ul>
+  </li>
+</ul>
 
-    <p>Kategoriat auttavat sinua liikkumaan tehokkaasti kaupassa ilman, että sinun tarvitsee palata takaisin.</p>
+<p>
+Heti alla on <b>valitsintoiminto</b>. Ostossovelluksena se on <b>kauppa</b>. Jos sitä käytetään muihin muistiinpano-/listatarkoituksiin, tämä on <b>pääelementti</b>, jonka alle kaikki tiedot on tallennettu.
+</p>
+<p>
+Heti sen alla on kaksi kirjoituskenttää. Ensimmäinen on <b>määrä</b> (kokonaisluku välillä 0 ja 999).<br>
+Heti määrän oikealla puolella on tilaa <b>tuotetekstille</b>. Tässä ei sinänsä ole mitään<br>
+rajoitusta, muuta kuin mitä itse pitää käytännöllisenä.
+</p>
+<p>
+Heti sen alla on jälleen valitsintoiminto, joka tulee ymmärtää <b>kategoriana</b>, kun sitä käytetään<br>
+ostossovelluksena. Jos käytät sitä muistiinpano-/listasovelluksena, se voidaan käsittää ryhmittelyelementtinä.
+</p>
+<p>
+Sen alla on <b>lisää-nappi</b>, jolla on muuten kaksi toimintoa. Normaalisti se on<br>
+lisää, mutta se voi olla myös <b>päivitä</b> muutokset.
+</p>
+<p><i>Tämä oli kuvaus varsinaisista syöttökentistä, lukuun ottamatta hintakenttiä.</i></p>
 
-    <p>Aloittaaksesi listojen kanssa, siirry kohtaan "Hallinta".</p>
+<p>
+Tämän jälkeen tulee varsinainen listan näyttö. Ensimmäinen nappi on kuitenkin <b>”hallinnoi”</b>, palaamme siihen nappiin viimeisenä.
+</p>
+<p>
+Keskimmäinen nappi määrittää näytetäänkö kategoria alla olevassa listassa, <b>vihreä</b> tarkoittaa, että<br>
+kategoria näytetään, <b>punainen</b> tarkoittaa, että sitä ei näytetä.
+</p>
+<p>
+Heti niiden alla on jälleen <b>valintalistanappula</b>. Tässä voi valita, mikä kategoria<br>
+näytetään. Voidaan valita <b>kaikki kategoriat</b> tai vain yksi niistä.
+</p>
+<p>
+Heti tässä alla lukee <b>yhteensä</b>. Tässä on luku, joka on tuotteiden määrän ja niiden hinnan summa,<br>
+kun tuote on merkitty painamalla tuotteen nimeä (tai elementtiä). Tässä tulee olla<br>
+tietoinen siitä, että kaikki tuotteet lasketaan yhteen, jos kaikki kategoriat on valittu, tai vain<br>
+se kategoria, joka näytetään.
+</p>
+<p>
+Kun tuote (elementti) on merkitty, se katoaa listan alaosaan, kunnes kaikki<br>
+tuotteet (elementit) on merkitty. Kokonaishinta määräytyy tietysti määrän ja yksikköhinnan<br>
+mukaan per määrä ja aktivoituu vasta merkitsemisen yhteydessä.
+</p>
+<p>
+Voit <b>poistaa</b> tuotteen/elementin listalta <b>pyyhkäisemällä vasemmalle n. ¼</b>, jolloin<br>
+esiin tulee punainen poista-nappi.
+</p>
+<p>
+Voit <b>muokata</b> listaa, jos painat kenttää, jossa on <b>määrä</b>. Kun teet sen,<br>
+elementti hyppää ylös, jossa kaikki kentät voidaan muuttaa, <b>lukuun ottamatta hintaa</b>.<br>
+Toisin sanoen, voit muuttaa määrää, tekstiä ja mihin kategoriaan tämä elementti kuuluu.<br>
+Sen jälkeen painat <b>päivitä-nappia</b>, joka aiemmin oli nimeltään lisää.
+</p>
+<p>
+Hintaseuranta on valinnainen, mutta hyödyllinen budjetoinnissa. Jos sitä käytetään oikein, sovellus<br>
+antaa tarkan arvion kustannuksista.
+</p>
+<p>
+SOVELLUS <b>muistaa asetuksesi</b>, joita olet viimeksi käyttänyt valitsemallesi kaupalle, kotiin<br>
+varastoon tai miksi oletkaan kutsunut ohjaavaa elementtiä.
+</p>
+<p>
+Kun sinulla on lista tuotteista/elementeistä, sinulla on mahdollisuus ilmoittaa <b>hinta</b><br>
+tuotteelle/elementille. Jos hinta on jo olemassa, se on merkitty, jotta se automaattisesti<br>
+korvautuu uudella hinnalla, jonka voit sitten syöttää.
+</p>
+<p>
+Viimeinen nappi, jota ei ole kuvattu, on <b>”hallinto”</b>. Kun painat kyseistä<br>
+nappia, siirrytään tietojen ja kielen hallintaan. Sulje tämä sivu ja valitse<br>
+nappi ja katso ohje (<b>?</b>) kyseiseen toimintoon.
+</p>
 
-    <p>Voit järjestää ostosreittisi laittamalla numeron kategorian nimen eteen. Lista järjestyy kategorioiden mukaan, jolloin voit suunnitella ostosjärjestyksen:</p>
+<button onclick="history.back()">⬅️ Takaisin</button>
 
-    <h4>Kategoriat:</h4>
-    <div class="categories">
-      01 Leipä<br>
-      01 Vihannekset<br>
-      02 Tuore liha (ei pakastettu)
-    </div>
-
-    <p>Rautakaupassa:</p>
-
-    <h4>Kategoriat:</h4>
-    <div class="categories">
-      01 Sähkötarvikkeet<br>
-      02 Putkitarvikkeet<br>
-      03 Työkalut
-    </div>
-
-    <p>Voit myös seurata, mitä sinulla on kotona pakastimessa, ruokakomerossa tai varastossa.<br>
-    Luo kauppa nimellä "Kotivarasto"</p>
-
-    <h4>Kategoriat:</h4>
-    <div class="categories">
-      Pakastin<br>
-      Ruokakomero<br>
-      Kodinhoitohuone
-    </div>
-  </div>
-
-  <div class="section">
-    <p>Voit muokata tuotetta napauttamalla määräkenttää, jolloin tuotteen tiedot siirtyvät muokkausosioon. Voit muuttaa määrää, nimeä tai valita toisen kategorian. Lopuksi paina päivityspainiketta.</p>
-
-    <p>Listaa luodessasi sinun on määritettävä määrä, tuotteen nimi ja kategoria ennen lisäämistä. Hintaa ei voi antaa tässä vaiheessa.</p>
-
-    <p>Jos määrä on 0, lista toimii muistilistana. Näkyvyysasetuksia voi säätää:</p>
-
-    <ul>
-      <li>Näytä kaikki tuotteet</li>
-      <li>Piilota tuotteet, joiden määrä on 0</li>
-      <li>Näytä vain tuotteet, joiden määrä on 0</li>
-    </ul>
-
-    <p>Jos syötät määrän tuotteelle "0"-listalla, se siirtyy yleiseen listaan.</p>
-
-    <p>Voit syöttää hinnan; jos syötät kokonaisluvun, sovellus lisää automaattisesti ".00".</p>
-
-    <p>Kun tuotteella on hinta ja määrä, napauttamalla nimeä se merkitään ostetuksi ja siirtyy listan loppuun. Kokonaissumma päivittyy. Myös negatiiviset hinnat, kuten pantit, ovat tuettuja.</p>
-
-    <p>Hintaseuranta on vapaaehtoista mutta hyödyllistä budjetointia varten. Oikein käytettynä saat tarkan kustannusarvion.</p>
-
-    <p>Näkyvissä olevan kategorian tuotteet lasketaan vain siihen kokonaisuuteen.</p>
-  </div>
-
-  <button onclick="history.back()">⬅️ Takaisin</button>
 </body>
 </html>

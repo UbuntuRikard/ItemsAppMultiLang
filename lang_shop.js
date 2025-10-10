@@ -32,6 +32,7 @@ async function loadTranslations() {
         console.error('Kunne ikke indlæse oversættelser:', error);
     }
 }
+window.loadTranslations = loadTranslations;
 
 function loadStores() {
   storeSelect.innerHTML = ''; // Clear options first
@@ -39,7 +40,7 @@ function loadStores() {
   
   const defaultOption = document.createElement("option");
   defaultOption.value = "";
-  defaultOption.textContent = translations[currentLang]?.shop["Select store"] || "Select store";
+  defaultOption.textContent = translations[currentLang]?.shop?.["Select store"] || "Select store";
   storeSelect.appendChild(defaultOption);
 
   const sorted = [...stores].sort((a, b) => a.name.localeCompare(b.name));
@@ -50,8 +51,24 @@ function loadStores() {
     storeSelect.appendChild(option);
   });
 
-  storeSelect.value = selectedStore;
+  if (selectedStore && stores.some(s => s.name === selectedStore)) {
+    storeSelect.value = selectedStore;
+    // Kalder loadStoreSettings, som er rettet til at initialisere alt korrekt
+    if (typeof loadStoreSettings === 'function') {
+        loadStoreSettings(); 
+    } else {
+        renderList(); 
+    }
+  } else {
+    // Hvis ingen butik er valgt, eller butikken ikke findes
+    if (typeof loadStoreSettings === 'function') {
+        loadStoreSettings(); // VIGTIGT: Kalder loadStoreSettings for at sikre, at globale defaults og UI er sat
+    } else {
+        renderList();
+    }
+  }
 }
+window.loadStores = loadStores;
 
 function DOMAIN_LABEL() {
   const { protocol, hostname, port } = window.location;
@@ -60,7 +77,7 @@ function DOMAIN_LABEL() {
     host += ":" + port;
   }
 
-  const browserMsg = translations[currentLang].warning["browser_msg"] || "";
+  const browserMsg = translations[currentLang]?.warning?.["browser_msg"] || "";
 
   return host + "\n" + browserMsg + "\n\n";
 }
@@ -80,12 +97,12 @@ function renderCategoryOptions() {
   
   const defaultCategoryOption = document.createElement("option");
   defaultCategoryOption.value = "";
-  defaultCategoryOption.textContent = translations[currentLang]?.shop["Select category"] || "Select category";
+  defaultCategoryOption.textContent = translations[currentLang]?.shop?.["Select category"] || "Select category";
   categorySelect.appendChild(defaultCategoryOption);
 
   const defaultFilterOption = document.createElement("option");
   defaultFilterOption.value = "";
-  defaultFilterOption.textContent = translations[currentLang]?.shop["All Categories"] || "All Categories";
+  defaultFilterOption.textContent = translations[currentLang]?.shop?.["All Categories"] || "All Categories";
   filterSelect.appendChild(defaultFilterOption);
 
   const store = getCurrentStore();
@@ -102,8 +119,13 @@ function renderCategoryOptions() {
       opt2.textContent = cat.name;
       filterSelect.appendChild(opt2);
     });
+     // VIGTIGT: Sæt filteret til den gemte værdi efter oprettelsen af muligheder
+     // Bruger nu window.showCategory, som er indlæst/opdateret i loadStoreSettings
+     filterSelect.value = getCurrentStore()?.settings?.filterCategory || "";
+
   }
 }
+window.renderCategoryOptions = renderCategoryOptions;
 
 // 🔄 **Anvend oversættelser til hele siden**
 function applyTranslations() {
@@ -120,6 +142,9 @@ function applyTranslations() {
     
     document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
+        // Undgå at overskrive knapper, der styres af funktioner
+        if (el.id === 'toggleZeroBtn' || el.id === 'toggleCategoryBtn') return; 
+
         if (texts[key]) {
             el.textContent = texts[key];
         }
@@ -134,7 +159,16 @@ function applyTranslations() {
     });
 
     updateButtonText(); 
+    
+    // Sørg for at nul-knap og kategori-knap får korrekte tekster/farver ved sprogskift
+    if (typeof toggleAndTranslate === 'function') {
+        toggleAndTranslate(true); // 'true' forhindrer gen-render
+    }
+    if (typeof updateCategoryButtonState === 'function') {
+        updateCategoryButtonState();
+    }
 }
+window.applyTranslations = applyTranslations;
 
 function updateButtonText() {
     const addBtn = document.getElementById("addBtn");
@@ -143,7 +177,7 @@ function updateButtonText() {
         return;
     }
 
-    const key = isEditing ? "Update item" : "Add item";
+    const key = isEditing ? "Save" : "Add item"; // Rettet til "Save" fra tidligere "Update item"
     const translation = translations[currentLang]?.shop?.[key];
 
     if (!translation) {
@@ -152,24 +186,40 @@ function updateButtonText() {
     }
 
     addBtn.textContent = translation;
-    console.log(`Knaptekst opdateret til: '${translation}' på sprog '${currentLang}'`);
 }
+window.updateButtonText = updateButtonText;
 
 // 🔄 **Toggle-knap (Show all, Hide 0, Only 0)**
-function toggleAndTranslate() {
-    window.zeroMode = (window.zeroMode + 1) % 3;
+// ⭐ OPDATERET: Bruger den nye saveSettings-funktion til at gemme zeroMode pr. butik
+function toggleAndTranslate(noRender = false) { 
+    const store = getCurrentStore(); 
+    
+    // Opdater den globale mode FØR lagring, KUN hvis vi toggler, IKKE hvis vi kun render UI
+    if (!noRender) {
+        window.zeroMode = (window.zeroMode + 1) % 3;
+    }
+    
+    if (store && !noRender) {
+        // Gem den nye indstilling, som også initialiserer settings, hvis det mangler
+        if (typeof saveSettings === 'function') {
+             saveSettings('zeroMode', window.zeroMode);
+        }
+    } 
 
     const labels = [
-        translations[currentLang].shop["Hide 0"],
-        translations[currentLang].shop["Only 0"],
-        translations[currentLang].shop["Show all"]
+        translations[currentLang]?.shop?.["Hide 0"] || "Hide 0",
+        translations[currentLang]?.shop?.["Only 0"] || "Only 0",
+        translations[currentLang]?.shop?.["Show all"] || "Show all"
     ];
 
-    // Opdater knaptekst med oversættelse
+    // Opdater knaptekst med oversættelse (bruger den aktuelle window.zeroMode)
     document.getElementById("toggleZeroBtn").textContent = labels[window.zeroMode];
 
-    renderList();
+    if (!noRender) { 
+        renderList();
+    }
 }
+window.toggleAndTranslate = toggleAndTranslate;
 
 
 function startEditWithTranslation(item, cat) {
@@ -184,42 +234,9 @@ function startEditWithTranslation(item, cat) {
     lastFocusedId = item.id;
     numberInput.focus();
 }
+window.startEditWithTranslation = startEditWithTranslation;
 
-function processItemAction() {
-    if (!selectedStore) return alert(translations[currentLang].warning["select_store"]);
 
-    const qty = numberInput.value.trim();
-    const name = nameInput.value.trim();
-    const catName = categorySelect.value;
-
-    if (qty === "" || isNaN(qty) || qty < 0 || qty > 999) return alert(translations[currentLang].warning["qty_alert"]);
-    if (name === "" || catName === "") return alert(translations[currentLang].warning["cat_name_alert"]);
-
-    const store = getCurrentStore();
-    const cat = store.categories.find(c => c.name === catName);
-
-    if (editingItem) {
-        const oldCat = editingItem.cat;
-        const item = editingItem.item;
-
-        if (oldCat.name !== catName) {
-            oldCat.items = oldCat.items.filter(i => i.id !== item.id);
-            const newItem = { ...item, number: qty, name, category: catName };
-            cat.items.push(newItem);
-        } else {
-            Object.assign(item, { number: qty, name });
-        }
-
-        editingItem = null;
-        isEditing = false; 
-        updateButtonText(); 
-
-    } else {
-        cat.items.push({ id: crypto.randomUUID(), number: qty, name, price: "", checked: false });
-    }
-
-    renderList();
-}
 function editItem(item, cat) {
   numberInput.value = item.number;
   nameInput.value = item.name;
@@ -230,8 +247,8 @@ function editItem(item, cat) {
   lastFocusedId = item.id;
   numberInput.focus();
 }
-
 window.editItem = editItem;
+
 
 function handleItemAction() {
     if (!selectedStore) {
@@ -282,5 +299,6 @@ function handleItemAction() {
     renderList();
     updateButtonText(); 
 }
+window.handleItemAction = handleItemAction;
 
 window.onload = loadTranslations;

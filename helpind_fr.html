@@ -1,129 +1,130 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Shopping App</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      margin: 1em;
-      background-color: #f9f9f9;
-      color: #333;
-      line-height: 1.6;
-    }
-    h1, h2 {
-      color: #005f73;
-      margin-top: 1.5em;
-    }
-    p {
-      margin-bottom: 1em;
-    }
-    .section {
-      margin-bottom: 1.5em;
-    }
-
-    /* 20% REDUCERET AFSTAND FOR CATEGORIES */
-    .categories {
-      background: #eef;
-      padding: 8px; /* fra 10px → 20% mindre */
-      border-left: 4px solid #0077aa;
-      white-space: pre-line;
-      margin-top: 0.4em; /* fra 0.5em → 20% mindre */
-      line-height: 1.28; /* fra 1.6 → 20% mindre */
-      font-size: 0.95em; /* let kompakt */
-    }
-
-    ul {
-      list-style: disc;
-      padding-left: 1em; /* lidt mindre venstre margen */
-      margin-top: 0.4em; /* fra 0.5em → 20% mindre */
-      line-height: 1.28; /* mere kompakt listevisning */
-    }
-
-    button {
-      display: block;
-      width: 100%;
-      margin-top: 3em;
-      padding: 15px;
-      font-size: 16px;
-      background-color: #0077aa;
-      color: white;
-      border: none;
-      border-radius: 8px;
-      cursor: pointer;
-    }
-    button:hover {
-      background-color: #005f73;
-    }
-  </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Application de Courses</title>
 </head>
 <body>
-  <h3>Application de Courses</h3>
 
-  <div class="section">
-    <p>Avec cette application, vous pouvez créer des listes de courses, des rappels et des inventaires.</p>
+<p><b>Application de Courses</b></p>
+<p>
+Cette APP est conçue comme un <b>outil d'aide / un mémo</b> pour effectuer des achats au<br>
+supermarché. Il s'est avéré qu'elle peut également être utilisée pour bien d'autres choses.
+</p>
+<p>
+Elle peut aussi être utilisée à d'autres fins de mémo/liste. Il peut s'agir d'articles que vous avez chez<br>
+vous, de l'endroit où ils se trouvent dans le ménage, ainsi que de la quantité disponible de cet article.<br>
+Cela pourrait aussi être une liste de ce que vous avez dans votre congélateur ou vos armoires.
+</p>
+<p>
+Avec cette application de courses, vous pouvez créer des <b>listes de courses, des listes de mémos, des listes de stock, des listes d'idées, et des listes de souhaits</b>.
+</p>
+<p>
+Vous ne pouvez <b>pas rechercher</b> dans la liste. C'est pourquoi la liste peut être gérée avec une <b>catégorie</b>. De cette manière,<br>
+la liste ne devient pas trop longue et confuse. Vous pouvez facilement avoir 10 à 15 éléments dans chaque<br>
+catégorie et toujours avoir une vue d'ensemble. Même si vous n'utilisez pas le champ de prix, vous pouvez toujours<br>
+marquer un élément comme fait. Lorsque vous faites cela, l'élément disparaît au bas de la liste.
+</p>
+<p>
+Vous pouvez <b>"désactiver" l'affichage de la catégorie</b>, de sorte que la liste s'affiche sans catégorie, et<br>
+devient donc également plus "compacte". La catégorie est toujours utilisée pour organiser la liste.<br>
+Lorsque vous appuyez sur le bouton "catégorie", le bouton devient rouge et la catégorie n'est pas affichée.
+</p>
+<p>
+Il n'y a <b>aucune limitation</b> quant au nombre d'éléments que la liste peut contenir,<br>
+tout comme il n'y a pas de limitation quant au nombre de catégories ou de magasins<br>
+(listes nommées que vous avez).
+</p>
 
-    <p>Pour une liste de courses :<br>
-    Créez un magasin et ajoutez des catégories via le panneau d’administration (plus d’infos dans “Administration”).</p>
+<p><b>Description du module principal de cette application :</b></p>
+<p>
+Tout en haut, au milieu, se trouve le nom de l'application. Sur les côtés droit et gauche, il y a deux boutons de chaque côté :
+</p>
+<ul>
+  <li><b>sur le côté gauche, il y a :</b>
+    <ul>
+      <li><b>!</b> - C'est à propos de cette application.</li>
+      <li><b>Petit cercle avec flèche</b> - Il recharge les données de l'APP.</li>
+    </ul>
+  </li>
+  <li><b>Sur le côté droit, il y a :</b>
+    <ul>
+      <li><b>Cercle pour le rechargement des données</b>.</li>
+      <li><b>?</b> - C'est l'aide pour la fonction principale de cette application (ce texte ici).</li>
+    </ul>
+  </li>
+</ul>
 
-    <p>Les catégories vous aident à naviguer efficacement dans un magasin sans revenir sur vos pas.</p>
+<p>
+Juste en dessous se trouve une <b>fonction de sélection</b>. En tant qu'application de courses, ce sera le <b>magasin</b>. Si elle est utilisée à d'autres fins de mémo/liste, ce sera l'<b>élément principal</b>, sous lequel toutes les données sont stockées.
+</p>
+<p>
+Juste en dessous à nouveau, il y a deux champs de saisie. Le premier est une <b>quantité</b> (nombre entier entre 0 et 999).<br>
+Juste à droite de la quantité, il y a de la place pour un <b>texte d'article</b>. Il n'y a en fait aucune<br>
+limitation ici, à part ce que vous trouvez vous-même pratique.
+</p>
+<p>
+Juste en dessous se trouve à nouveau une fonction de sélection, qui doit être comprise comme une <b>catégorie</b>, lors de l'utilisation en tant qu'APP de courses. Si vous l'utilisez comme application de mémo/liste, elle peut être considérée comme un élément de regroupement.
+</p>
+<p>
+En dessous de cela, il y a encore un <b>bouton d'ajout</b>, qui a d'ailleurs deux fonctions. Normalement, ce sera<br>
+ajouter, mais il peut aussi être <b>mettre à jour</b> les changements.
+</p>
+<p><i>Ceci était la description des champs de saisie réels, à l'exception des champs de prix.</i></p>
 
-    <p>Pour commencer, allez dans “Administration”.</p>
+<p>
+Ensuite vient l'affichage réel de la liste. Cependant, le premier bouton est <b>"administrer"</b>, nous y reviendrons en dernier.
+</p>
+<p>
+Le bouton central détermine si la catégorie doit être affichée dans la liste ci-dessous, <b>vert</b> signifie que la<br>
+catégorie est affichée, <b>rouge</b> signifie qu'elle ne l'est pas.
+</p>
+<p>
+Juste en dessous, il y a à nouveau un <b>bouton de liste de sélection</b>. Ici, vous pouvez choisir quelle catégorie doit<br>
+être affichée. Il est possible de sélectionner <b>toutes les catégories</b> ou juste une seule.
+</p>
+<p>
+Juste en dessous, il est écrit <b>total</b>. Il y aura ici un nombre qui est la somme du nombre d'articles et de leur prix,<br>
+lorsque l'article est marqué en appuyant sur le nom de l'article (ou élément). Ici, vous devez être<br>
+conscient que tous les articles sont additionnés, si toutes les catégories sont sélectionnées, ou seulement<br>
+la catégorie qui est affichée.
+</p>
+<p>
+Lorsqu'un article (élément) est marqué, il disparaît au bas de la liste, jusqu'à ce que tous<br>
+les articles (éléments) soient marqués. Le prix total est bien sûr déterminé par la quantité et le prix unitaire<br>
+par quantité et n'est activé qu'au moment du marquage.
+</p>
+<p>
+Vous pouvez <b>supprimer</b> un article/élément de la liste en <b>balayant vers la gauche environ ¼</b>, alors un<br>
+bouton rouge de suppression apparaît.
+</p>
+<p>
+Vous pouvez <b>modifier</b> la liste si vous appuyez sur le champ avec la <b>quantité</b>. Lorsque vous faites cela,<br>
+l'élément remonte en haut, où tous les champs peuvent être modifiés, <b>à l'exception du prix</b>.<br>
+Cela signifie que vous pouvez modifier la quantité, le texte et la catégorie à laquelle cet élément doit appartenir.<br>
+Ensuite, vous appuyez sur le <b>bouton de mise à jour</b>, qui s'appelait auparavant ajouter.
+</p>
+<p>
+Le suivi des prix est facultatif, mais utile pour la budgétisation. S'il est utilisé correctement, l'application fournit<br>
+une estimation précise des coûts.
+</p>
+<p>
+L'APP <b>mémorise vos paramètres</b> que vous avez utilisés en dernier pour votre magasin sélectionné, stock à<br>
+domicile, ou quel que soit le nom que vous avez donné à l'élément de contrôle.
+</p>
+<p>
+Lorsque vous avez la liste d'articles/éléments, vous avez la possibilité d'indiquer un <b>prix</b> pour<br>
+l'article/élément. S'il y a déjà un prix, il sera marqué, de sorte qu'il sera automatiquement<br>
+écrasé par un nouveau prix que vous pourrez ensuite saisir.
+</p>
+<p>
+Le dernier bouton qui n'a pas été décrit est <b>"administration"</b>. Lorsque vous appuyez sur ce<br>
+bouton, vous passez à l'administration des données et de la langue. Fermez cette page et sélectionnez<br>
+le bouton et consultez l'aide (<b>?</b>) pour cette fonction.
+</p>
 
-    <p>Pour organiser votre parcours, mettez un numéro devant le nom de la catégorie. La liste sera triée par ordre :</p>
+<button onclick="history.back()">⬅️ Retour</button>
 
-    <h4>Catégories :</h4>
-    <div class="categories">
-      01 Pain<br>
-      01 Légumes<br>
-      02 Viande fraîche (non surgelée)
-    </div>
-
-    <p>Dans un magasin de bricolage :</p>
-
-    <h4>Catégories :</h4>
-    <div class="categories">
-      01 Électricité<br>
-      02 Plomberie<br>
-      03 Outils
-    </div>
-
-    <p>Vous pouvez aussi suivre vos réserves à la maison : congélateur, garde-manger, etc.<br>
-    Créez un magasin nommé “Inventaire Maison”.</p>
-
-    <h4>Catégories :</h4>
-    <div class="categories">
-      Congélateur<br>
-      Garde-manger<br>
-      Buanderie
-    </div>
-  </div>
-
-  <div class="section">
-    <p>Appuyez sur la quantité pour modifier un article. Il sera déplacé en haut. Modifiez la quantité, le nom ou la catégorie. Puis cliquez sur “Mettre à jour”.</p>
-
-    <p>Pour ajouter un article, entrez une quantité, un nom, une catégorie. Le prix ne peut pas être saisi maintenant.</p>
-
-    <p>Une quantité de 0 transforme la liste en rappel. Paramètres de visibilité :</p>
-
-    <ul>
-      <li>Afficher tous les articles</li>
-      <li>Masquer les articles avec 0</li>
-      <li>Afficher uniquement ceux avec 0</li>
-    </ul>
-
-    <p>Ajouter une quantité à un article “0” le déplace vers la liste normale.</p>
-
-    <p>Vous pouvez entrer un prix, qui sera formaté automatiquement en “.00”.</p>
-
-    <p>Un article avec prix et quantité peut être marqué comme acheté. Il va en bas, le total se met à jour. Les prix négatifs (comme consignes) sont aussi gérés.</p>
-
-    <p>Le suivi des prix est facultatif mais utile pour le budget. Bien utilisé, l’application donne une estimation fiable.</p>
-
-    <p>En affichant une catégorie, seuls ses articles comptent pour le total.</p>
-  </div>
-
-  <button onclick="history.back()">⬅️ Retour</button>
 </body>
 </html>

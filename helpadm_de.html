@@ -1,74 +1,161 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="de">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Administration</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      line-height: 1.6;
-      margin: 0;
-      padding: 1em; /* approximately the width of an 'm' */
-      background-color: #f9f9f9;
-      color: #333;
-    }
-
-    h1, h2 {
-      margin-top: 1em;
-      margin-bottom: 0.5em;
-    }
-
-    ul {
-      padding-left: 1.2em;
-      margin-top: 0;
-    }
-
-    li {
-      margin-bottom: 0.75em;
-    }
-
-    .back-button {
-      display: block;
-      margin: 2em auto 0 auto;
-      padding: 0.75em 1.5em;
-      background-color: #007BFF;
-      color: white;
-      border: none;
-      border-radius: 5px;
-      font-size: 1em;
-      cursor: pointer;
-      text-align: center;
-    }
-
-    .back-button:hover {
-      background-color: #0056b3;
-    }
-  </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verwaltung</title>
 </head>
 <body>
-  <h1>Verwaltung</h1>
-  <p>
-    Hier können Sie Listen für Geschäfte oder allgemeine Listen erstellen und löschen. Listen können mehr als nur ein Geschäft darstellen.
-    Nach dem Erstellen eines Geschäfts können Sie es auswählen und Kategorien hinzufügen.
-    Kategorien dienen mehreren Zwecken: Sie zeigen z. B. die genaue Position eines Artikels in einem Baumarkt oder einem anderen Geschäft.
-    Sie können auch genutzt werden, um die Reihenfolge beim Einkaufen zu bestimmen – etwa durch eine Nummer vor dem Kategoriennamen, z. B. "01 Gemüse", wobei erst numerisch, dann alphabetisch sortiert wird.
-    In diesem Verwaltungsbereich können Sie auch Kategorien umbenennen.
-    In dieser Version ist das Bearbeiten von Namen für Geschäfte oder Listen nicht möglich.
-  </p>
-  <h2>Verfügbare Verwaltungsfunktionen:</h2>
-  <ul>
-    <li><strong>Geschäft hinzufügen</strong><br>Fügt ein Geschäft oder einfach nur eine Liste hinzu</li>
-    <li><strong>Geschäft löschen</strong><br>Löscht das ausgewählte Geschäft mit allen Artikeln und Kategorien</li>
-    <li><strong>Exportieren</strong><br>Exportiert die gesamte Datenbank mit Mengen, Artikeln, Preisen, Kategorien und Geschäften</li>
-    <li><strong>Importieren</strong><br>Gegenteil von Export, gilt für alle Daten</li>
-  </ul>
-  <p><strong>Geschäft auswählen</strong> (oben erforderlich), dann können Sie:</p>
-  <ul>
-    <li><strong>Kategorie hinzufügen</strong><br>Kategorien helfen beim Auffinden oder Platzieren von Artikeln</li>
-    <li><strong>Kategorie löschen</strong><br>Löscht die Kategorie samt enthaltenen Artikeln</li>
-    <li><strong>Kategorie bearbeiten</strong><br>Benennt die Kategorie um</li>
-  </ul>
-  <button class="back-button" onclick="history.back()">Zurück</button>
+
+<p><b>Verwaltung</b></p>
+
+<p>
+Hier bestimmst du, welche Geschäfte oder Elemente deine Daten und Listen enthalten sollen.
+</p>
+<p>
+Wenn der Ausgangspunkt ein Geschäft ist, in dem du einkaufst, kannst du <b>Kategorien</b> erstellen, die dir entweder<br>
+eine Möglichkeit geben, durch das Geschäft zu gehen, sodass du dich nicht mehr hin und her bewegen musst,<br>
+als unbedingt nötig. Das heißt, du optimierst die Zeit, die du für den Gang durch das Geschäft benötigst.
+</p>
+<p>
+Es kann auch einfach nur eine Art Gruppierung von Artikeln sein. Das wäre zwar etwas Ähnliches, aber<br>
+immer noch eine Möglichkeit, einen Überblick über deinen Einkauf zu schaffen.<br>
+Viele Geschäfte, Supermärkte und Baumärkte haben oft Stand- und Regalplatzierungen, die<br>
+für deine Kategorie genutzt werden können.
+</p>
+<p>
+Eine Möglichkeit, eine bestimmte Reihenfolge für deine Kategorie zu erzwingen, wäre die Verwendung einer zweistelligen<br>
+Nummer vor deiner Kategorie, wie z. B.:
+</p>
+Kategorie:<br>
+01 Gemüse<br>
+02 Brot
+<p>
+Du kannst den <b>Geschäftsnamen / das Element nicht bearbeiten</b>. Dies ist in dieser<br>
+Version nicht als Option vorgesehen.<br>
+Du kannst <b>Kategorien / Elemente bearbeiten</b>, indem du auf das Element in der Liste klickst.
+</p>
+
+<p>
+Wenn du <b>ein Geschäft / Element löschst</b>, das also das Hauptelement in dieser Datenstruktur ist, dann<br>
+verschwinden <b>alle Daten in diesem Element</b> (d. h. Artikel und Kategorien) werden gelöscht. Wenn du auf Löschen drückst,<br>
+wirst du gewarnt und kannst den Vorgang abbrechen.<br>
+Löschst du eine <b>Kategorie</b> in einem Geschäft, löschst du auch <b>alle Artikel in dieser Kategorie</b>. Hier gilt<br>
+dasselbe: Du kannst den Vorgang abbrechen, bevor du löschst.<br>
+Wenn du löschst, sind die Daten <b>endgültig weg</b>.
+</p>
+
+<p>
+Diese APP wurde mit dem Ziel entwickelt, eine Einkaufs-APP zu erstellen, aber sie kann auch<br>
+für andere Dinge nützlich sein, bei denen Listen benötigt werden. Das können Geschenke- und/oder die sogenannten<br>
+To-Do-Listen sein.
+</p>
+
+<p>
+Du musst beachten, dass eine PWA-APP wie diese hier oft mit einem<br>
+Browser verbunden ist. Für Smartphones gibt es diesen Zusammenhang:
+<ul>
+  <li><b>Android</b> = Chrome Browser</li>
+  <li><b>iPhone</b> = Safari Browser</li>
+  <li><b>Windows</b> = Edge Browser, und für einige kann es auch der Chrome Browser sein</li>
+</ul>
+</p>
+
+<p>
+Für Tablets und Standard-Computer:
+<ul>
+  <li><b>Linux</b> = Chrome Browser</li>
+  <li><b>Mac</b> = Safari Browser</li>
+  <li><b>Windows</b> = Edge Browser, und für einige kann es auch der Chrome Browser sein</li>
+  <li><b>Android Tablet</b> = Chrome Browser</li>
+  <li><b>iPad</b> = Safari Browser</li>
+</ul>
+</p>
+
+<p>
+Warum sollte man das beachten? Nun, wenn du <b>alle Cache-Daten</b> für<br>
+den betreffenden Browser <b>löschst</b>, <b>können deine Daten in dieser APP ebenfalls verschwinden</b>. Deshalb kann man<br>
+natürlich eine <b>Datensicherung</b> durch <b>Exportieren</b> der Daten erstellen und anschließend einen<br>
+<b>Import</b> durchführen, nachdem die Cache-Daten gelöscht wurden. Dies ist nichts, was man tut, es sei denn, man<br>
+erlebt Probleme mit Websites, die nicht wie gewohnt funktionieren. Dann kann es<br>
+notwendig sein, die Cache-Daten zu löschen. Daran sollte man also denken, bevor man Cache-Daten löscht.<br>
+Aber das ist selten etwas, was man tun muss.
+</p>
+
+<p><b>Hier ist eine Übersicht über die Knöpfe, die es hier in der Verwaltung von Daten und Sprache gibt:</b></p>
+<p>
+Ganz oben finden wir dieselben Dinge wie im Hauptmodul der APP.
+</p>
+
+<p>
+Nachfolgende Knöpfe und Textfelder sind:
+</p>
+<p>
+Ein <b>Geschäfts- / Element-Wähler</b>. Wenn es nichts auszuwählen gibt, geht man zum nächsten Feld. Hier<br>
+kann man einen Geschäftsnamen oder ein Element eingeben und dann auf <b>Geschäft hinzufügen</b> drücken.<br>
+Mit dem Knopf direkt rechts daneben kann man das <b>Geschäft oder Element wieder löschen</b>. Es ist das<br>
+ausgewählte Geschäft / Element, das gelöscht wird. Hier muss man daran denken, dass alles, was dieses Element<br>
+an Artikeln und Kategorien enthält, gelöscht wird. Man wird gebeten, das Löschen zu bestätigen.
+</p>
+
+<p>
+Dann gibt es eine Zeile mit drei Knöpfen: <b>Export, Sprache und Import</b>.<br>
+<ul>
+  <li><b>Export</b> wird verwendet, um Daten aus dieser APP zu ziehen. Sie werden als store.json-Datei ausgegeben.<br>
+    Daten verschwinden bei diesem Vorgang nicht aus der APP.</li>
+  <li>Wenn du einen <b>Import</b> einer anderen store.json-Datei durchführst, überschreibt diese die Daten in dieser APP.</li>
+  <li>Mit dem mittleren Knopf kannst du die <b>Sprache</b> wählen. Es stehen insgesamt 7 Sprachen zur Auswahl.</li>
+</ul>
+</p>
+
+<p>
+Direkt darunter befindet sich ein Schreibfeld zur Angabe eines <b>neuen Kategorie- oder Elementnamens</b>. Wenn<br>
+das Feld ausgefüllt ist und ansonsten ein übergeordnetes Geschäft / Element ausgewählt wurde, kann die Kategorie<br>
+gespeichert werden. Sie wird dann in der Liste unter dem Knopf sichtbar sein.
+</p>
+<p>
+Unter diesem Hinzufügen-Knopf befindet sich ein <b>Zurück-Knopf</b>. Er bringt dich zurück zum Hauptmodul dieser APP.
+</p>
+<p>
+Die Liste direkt darunter ist die Liste der Elemente / Kategorien, die sich in jedem Hauptelement /<br>
+Geschäft befinden.<br>
+Durch Drücken auf ein Element / eine Kategorie kann man den <b>Namen des Elements ändern</b> und auf<br>
+den <b>Aktualisieren-Knopf</b> drücken, der zuvor Hinzufügen hieß.
+</p>
+<p>
+Ganz rechts befindet sich ein <b>roter Löschknopf</b>. Er löscht das Element und den Inhalt dieses Elements.<br>
+Du wirst gewarnt, dass du im Begriff bist, das Element mit allen Daten unter diesem<br>
+Element zu löschen, sodass du abbrechen kannst.
+</p>
+
+<p>
+Beachte, dass stark zwischen <b>Geschäft / Kategorie / Element</b> gewechselt wird. Das liegt daran, dass es ebenso<br>
+gut das eine oder das andere sein kann, sodass es völlig freisteht, wie man diese<br>
+”Elemente“ nennt. Das macht diese APP auch vielseitiger, auch wenn es sicherlich Einschränkungen geben kann.
+</p>
+
+<p>
+Wenn man ein Element in diesem Modul erstellt hat und dann auf den Zurück-Knopf drückt, muss<br>
+man auf den <b>Neuladen-Knopf</b> oben (der kleine Kreis mit Pfeil) drücken, damit die<br>
+neuen Daten geladen werden.
+</p>
+
+<p><b>Schneller Überblick darüber, was in diesem Modul gemacht werden kann:</b></p>
+Verfügbare Verwaltungsfunktionen:
+<ul>
+  <li><b>Geschäft hinzufügen</b>: Fügt je nach Bedarf ein Geschäft oder einfach eine Liste hinzu.</li>
+  <li><b>Geschäft löschen</b>: Löscht das ausgewählte Geschäft sowie Artikel und Kategorien.</li>
+  <li><b>Exportieren</b>: Exportiert die gesamte Datenbank, einschl. Mengen, Artikeltexten, Preisen, Kategorien und Geschäften.</li>
+  <li><b>Importieren</b>: Das Gegenteil von Exportieren, gilt für alle Daten.</li>
+</ul>
+Geschäft auswählen (geschieht oben), danach kannst du:
+<ul>
+  <li><b>Kategorie hinzufügen</b>: Kategorien helfen beim Finden von Artikeln oder geben deren Platzierung an.</li>
+  <li><b>Kategorie löschen</b>: Löscht die Kategorie und ihre Artikel.</li>
+  <li><b>Kategorie bearbeiten</b>: Benennt die Kategorie um.</li>
+</ul>
+
+<button onclick="history.back()">⬅️ Zurück</button>
+
 </body>
 </html>
