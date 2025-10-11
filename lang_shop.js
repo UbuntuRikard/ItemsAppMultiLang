@@ -1,5 +1,5 @@
 /*
-This file is part of Indkøbs App - Denne app er kun på dansk her lige nu.
+This file is part of Shopping App
 Copyright (C) 2025 Rikard Svenningsen
 
 This program is free software: you can redistribute it and/or modify
@@ -53,19 +53,13 @@ function loadStores() {
 
   if (selectedStore && stores.some(s => s.name === selectedStore)) {
     storeSelect.value = selectedStore;
-    // Kalder loadStoreSettings, som er rettet til at initialisere alt korrekt
-    if (typeof loadStoreSettings === 'function') {
-        loadStoreSettings(); 
-    } else {
-        renderList(); 
-    }
+  }
+  
+  // Kalder loadStoreSettings, som indlæser settings/defaults, opdaterer UI og kalder renderList.
+  if (typeof loadStoreSettings === 'function') {
+      loadStoreSettings(); 
   } else {
-    // Hvis ingen butik er valgt, eller butikken ikke findes
-    if (typeof loadStoreSettings === 'function') {
-        loadStoreSettings(); // VIGTIGT: Kalder loadStoreSettings for at sikre, at globale defaults og UI er sat
-    } else {
-        renderList();
-    }
+      renderList(); // Fallback hvis shopscript.js fejler
   }
 }
 window.loadStores = loadStores;
@@ -119,9 +113,8 @@ function renderCategoryOptions() {
       opt2.textContent = cat.name;
       filterSelect.appendChild(opt2);
     });
-     // VIGTIGT: Sæt filteret til den gemte værdi efter oprettelsen af muligheder
-     // Bruger nu window.showCategory, som er indlæst/opdateret i loadStoreSettings
-     filterSelect.value = getCurrentStore()?.settings?.filterCategory || "";
+     // Sæt filteret til den værdi, der er i filterSelect (sat i loadStoreSettings)
+     filterSelect.value = filterSelect.value || "";
 
   }
 }
@@ -160,9 +153,9 @@ function applyTranslations() {
 
     updateButtonText(); 
     
-    // Sørg for at nul-knap og kategori-knap får korrekte tekster/farver ved sprogskift
+    // Sørg for at nul-knap og kategori-knap får korrekte tekster/farver ved sprogskift (bruger den aktuelle window state)
     if (typeof toggleAndTranslate === 'function') {
-        toggleAndTranslate(true); // 'true' forhindrer gen-render
+        toggleAndTranslate(true); 
     }
     if (typeof updateCategoryButtonState === 'function') {
         updateCategoryButtonState();
@@ -177,7 +170,8 @@ function updateButtonText() {
         return;
     }
 
-    const key = isEditing ? "Save" : "Add item"; // Rettet til "Save" fra tidligere "Update item"
+    // ⭐ RETTELSE: Bruger nu "Update item" når isEditing er true.
+    const key = isEditing ? "Update item" : "Add item"; 
     const translation = translations[currentLang]?.shop?.[key];
 
     if (!translation) {
@@ -190,17 +184,15 @@ function updateButtonText() {
 window.updateButtonText = updateButtonText;
 
 // 🔄 **Toggle-knap (Show all, Hide 0, Only 0)**
-// ⭐ OPDATERET: Bruger den nye saveSettings-funktion til at gemme zeroMode pr. butik
 function toggleAndTranslate(noRender = false) { 
     const store = getCurrentStore(); 
     
-    // Opdater den globale mode FØR lagring, KUN hvis vi toggler, IKKE hvis vi kun render UI
+    // Opdater den globale mode FØR lagring, KUN hvis vi toggler
     if (!noRender) {
         window.zeroMode = (window.zeroMode + 1) % 3;
     }
     
     if (store && !noRender) {
-        // Gem den nye indstilling, som også initialiserer settings, hvis det mangler
         if (typeof saveSettings === 'function') {
              saveSettings('zeroMode', window.zeroMode);
         }
@@ -212,7 +204,6 @@ function toggleAndTranslate(noRender = false) {
         translations[currentLang]?.shop?.["Show all"] || "Show all"
     ];
 
-    // Opdater knaptekst med oversættelse (bruger den aktuelle window.zeroMode)
     document.getElementById("toggleZeroBtn").textContent = labels[window.zeroMode];
 
     if (!noRender) { 
@@ -229,8 +220,8 @@ function startEditWithTranslation(item, cat) {
     editingItem = { item, cat };
 
     isEditing = true; 
-    updateButtonText(); 
-
+    updateButtonText(); // ⭐ RETTELSE: Sætter knapteksten til "Update item"
+    
     lastFocusedId = item.id;
     numberInput.focus();
 }
@@ -243,7 +234,7 @@ function editItem(item, cat) {
   categorySelect.value = cat.name;
   editingItem = { item, cat };
   isEditing = true;
-  updateButtonText();
+  updateButtonText(); // ⭐ RETTELSE: Sætter knapteksten til "Update item"
   lastFocusedId = item.id;
   numberInput.focus();
 }
@@ -284,9 +275,9 @@ function handleItemAction() {
         } else {
             Object.assign(item, { number: qty, name });
         }
-		lastFocusedId = item.id; //The item changed
+		lastFocusedId = item.id; 
         editingItem = null;
-        isEditing = false;
+        isEditing = false; // Nulstil redigeringstilstanden
     } else {
         cat.items.push({ id: crypto.randomUUID(), number: qty, name, price: "", checked: false });
     }
@@ -297,7 +288,7 @@ function handleItemAction() {
 
     saveStores();
     renderList();
-    updateButtonText(); 
+    updateButtonText(); // ⭐ VIGTIGT: Sætter knapteksten tilbage til "Add item"
 }
 window.handleItemAction = handleItemAction;
 

@@ -101,10 +101,10 @@ ul {
   margin-top: 8px;
 }
 
-/* 🌟 Korrigeret li for swipe-funktionalitet og reduceret margin 🌟 */
+/* 🌟 KORREKTION: Al lodret margin mellem elementerne er fjernet 🌟 */
 li {
   background: #fff;
-  margin: 3px 0; /* Afstand mellem vare-sæt */
+  margin: 0; /* Fjernet vertikal afstand */
   padding: 0px; 
   border-radius: 4px;
   font-size: 0.7rem; /* Sikrer at tekststørrelsen er fastsat */
@@ -117,13 +117,13 @@ li.checked .item-name {
   opacity: 0.6;
 }
 
-/* 🌟 Korrigeret: containeren der flyttes. Sikrer kompakt visning. 🌟 */
+/* 🌟 KORREKTION: Tilføjet mere padding til højre og box-sizing for at undgå overflow 🌟 */
 .item-content {
-  padding: 6px; /* Padding indeni elementet */
+  padding: 6px 10px 6px 6px; /* ⭐ RETTELSE: Øget padding til 10px på højre side */
   display: flex;
   flex-direction: column; 
   width: 100%;
-  /* FJERNEDE height: 100%; da det kan skabe problemer med flex-layout */
+  box-sizing: border-box; /* ⭐ NYT: Sikrer at padding ikke får elementet til at flyde over kanten */
   background: #fff; 
   position: relative;
   z-index: 2; 

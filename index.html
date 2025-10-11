@@ -25,21 +25,35 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
     <link rel="stylesheet" href="shopstyle.css">
 	<link rel="stylesheet" href="modal.css" />
 	<link rel="manifest" href="/ItemsAppMultiLang/manifest.json">
-	<script>
-	  if ('serviceWorker' in navigator) {
-		window.addEventListener('load', () => {
-		  navigator.serviceWorker.register('./sw.js')
-			.then(registration => {
-			  console.log('[Main] Service Worker registered with scope:', registration.scope);
-			})
-			.catch(error => {
-			  console.error('[Main] Service Worker registration failed:', error);
-			});
-		});
-	  } else {
-		console.warn('[Main] Service Worker not supported in this browser.');
-	  }
-	</script>
+<script>
+
+    document.addEventListener("DOMContentLoaded", async function () {
+        try {
+            await loadTranslations();
+            loadStores();
+            renderCategoryOptions();
+            renderList();
+        } catch (e) {
+            console.error("Fejl i loadTranslations:", e);
+        }
+    });
+
+// ⭐ NYT: Automatisk PWA-opdateringslogik for genindlæsning
+    if ('serviceWorker' in navigator) {
+        // Lyt efter, at en ny Service Worker har fået kontrol over siden.
+        navigator.serviceWorker.addEventListener('controllerchange', function() {
+            console.log("[Main] Service Worker update detected. Forcing hard reload to apply changes.");
+            
+            // Vis en kort besked til brugeren, før genindlæsning
+            const totalDiv = document.getElementById("total");
+            if(totalDiv) totalDiv.textContent = "Opdaterer appen..."; 
+            
+            // Brug den eksisterende hardReload funktion til at tvinge indlæsning af de nye filer
+            hardReload(); 
+        });
+    }
+
+</script>
 </head>
 <body>
     <div class="header-container">

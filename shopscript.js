@@ -1,12 +1,11 @@
 /*
-This file is part of Indkøbs App - Denne app er kun på dansk her lige nu.
+This file is part of Shopping App
 Copyright (C) 2025 Rikard Svenningsen
 
 This program is free software: you can redistribute it and/or modify
 it under the terms of the GNU General Public License as published by
 the Free Software Foundation, either version 3 of the License, or
 (at your option) any later version.
-
 This program is distributed in the hope that it will be useful,
 but WITHOUT ANY WARRANTY; without even the implied warranty of
 MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
@@ -299,31 +298,44 @@ function renderList() {
             // PRICE INPUT PÅ TOP-LINJEN
             const priceInput = document.createElement("input");
             priceInput.type = "text";
-			
+            
             priceInput.placeholder = translations?.[currentLang]?.shop?.["Price"] || "Price";
             priceInput.value = item.price || "";
             
-            // GEMMER DATA NÅR FOKUS MISTES
+            // GEMMER DATA NÅR FOKUS MISTES (inkl. automatisk 2-decimal formatering)
             priceInput.onchange = (e) => {
-              let price = parseFloat(e.target.value.replace(",", "."));
-              // Gemmer altid med komma for visning, men bruger punktum for beregning internt
-              item.price = isNaN(price) ? "" : price.toFixed(2).replace(".", ","); 
-              saveStores();
-              updateTotalDisplay(); 
+                let price = parseFloat(e.target.value.replace(",", "."));
+                
+                // Gemmer altid med komma for visning, men bruger punktum for beregning internt
+                item.price = isNaN(price) ? "" : price.toFixed(2).replace(".", ","); 
+                
+                // Opdaterer feltets værdi, så den formaterede pris (med 2 decimaler) vises
+                e.target.value = item.price; 
+                saveStores();
+                updateTotalDisplay(); 
             };
             
             priceInput.onfocus = (e) => {
-                e.stopPropagation(); 
+                // e.stopPropagation() fjernet
                 e.target.focus(); 
-                setTimeout(() => e.target.select(), 0);
+                setTimeout(() => {
+                    // Vælger al tekst i feltet, hvis feltet ikke er tomt
+                    if (e.target.value.length > 0) {
+                        e.target.select(); 
+                    }
+                }, 0);
             };
             
             priceInput.onclick = (e) => {
-                e.stopPropagation();
+                // e.stopPropagation() fjernet
                 e.target.focus(); 
-                setTimeout(() => e.target.select(), 0);
+                setTimeout(() => {
+                    // Vælger al tekst ved klik (hvis der er tekst)
+                    if (e.target.value.length > 0) {
+                        e.target.select();
+                    }
+                }, 0);
             };
-
 
             // Håndter Enter-tasten
             priceInput.onkeydown = (e) => {
@@ -331,9 +343,18 @@ function renderList() {
                 
                 if (e.key === 'Enter') {
                     e.preventDefault(); 
-                    e.target.value = item.price; // Sætter værdien til den gemte (format med komma)
-                    e.target.blur(); 
-                    updateTotalDisplay(); 
+                    
+                    // Udløs 'change' eventet for at gemme og formatere prisen
+                    e.target.dispatchEvent(new Event('change'));
+                    
+                    e.target.blur(); // Fjern fokus fra input (lukker mobil-tastaturet)
+                    
+                    // Skift fokus til selve listen (optimering for mobil)
+                    const listElement = document.getElementById('list');
+                    if (listElement) {
+                        listElement.tabIndex = -1; 
+                        listElement.focus();
+                    }
                 }
             };
 
@@ -469,7 +490,13 @@ function setupSwipe(listItem, contentElement, cat, item) {
     // === Mouse Event Handlers (Desktop) ===
     contentElement.addEventListener('mousedown', (e) => {
         if (e.button !== 0) return; 
-        e.preventDefault(); 
+        
+        // ⭐ KORREKTION: e.preventDefault() kaldes kun, hvis vi IKKE klikker på et input-felt.
+        // Dette forhindrer, at inputfeltet mister evnen til at modtage tekst.
+        if (e.target.tagName !== 'INPUT') {
+            e.preventDefault(); 
+        }
+        
         onStart(e.clientX, 'mousedown');
     });
 

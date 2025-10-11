@@ -1,5 +1,5 @@
 /*
-This file is part of Indkøbs App - Denne app er kun på dansk her lige nu.
+This file is part of Shopping App
 Copyright (C) 2025 Rikard Svenningsen
 
 This program is free software: you can redistribute it and/or modify
@@ -16,7 +16,7 @@ You should have received a copy of the GNU General Public License
 along with this program. If not, see <https://www.gnu.org/licenses/>.
 */
 // Version in the manifest.json
-//const CACHE_NAME = 'shopping-app-cache-v1.1.1.3';
+let CACHE_NAME; // Bliver sat dynamisk i install eventet
 
 const urlsToCache = [
 '/ItemsAppMultiLang/',
@@ -65,61 +65,80 @@ const urlsToCache = [
 
 console.log('[SW] Service Worker loaded');
 
-// Installer service worker og hent version dynamisk
+// Installer service worker, hent version dynamisk, og cache filer
 self.addEventListener('install', event => {
-  console.log('[SW] Install event');
-  event.waitUntil(
-    fetch('/ItemsAppMultiLang/manifest.json')
-      .then(response => response.json())
-      .then(data => {
-        self.CACHE_NAME = `shopping-app-cache-v${data.version}`; // Dynamisk version
-        console.log(`[SW] Set CACHE_NAME to: ${self.CACHE_NAME}`);
-      })
-      .catch(error => console.error('[SW] Failed to load manifest version:', error))
-  );
+  console.log('[SW] Install event');
+  self.skipWaiting(); // ⭐ NYT: Tvinger SW til at aktivere med det samme, uden at vente på gamle klienter.
+  event.waitUntil(
+    fetch('/ItemsAppMultiLang/manifest.json')
+      .then(response => response.json())
+      .then(data => {
+        CACHE_NAME = `shopping-app-cache-v${data.version}`; // Dynamisk version
+        console.log(`[SW] Set CACHE_NAME to: ${CACHE_NAME}`);
+        
+        // ⭐ KORREKTION: Cache alle URL'er EFTER vi har hentet cache navnet
+        return caches.open(CACHE_NAME).then(cache => {
+          console.log('[SW] Caching all assets...');
+          return cache.addAll(urlsToCache);
+        });
+      })
+      .catch(error => {
+        console.error('[SW] Failed to load manifest or cache files:', error);
+        // Fallback: Brug en fast cache-navn, hvis manifest fejler. Dette er vigtigt.
+        CACHE_NAME = 'shopping-app-cache-v-fallback';
+        return caches.open(CACHE_NAME).then(cache => {
+            return cache.addAll(urlsToCache);
+        });
+      })
+  );
 });
 
 // Aktivér og ryd gammel cache
 self.addEventListener('activate', event => {
-  console.log('[SW] Activate event');
-  event.waitUntil(
-    caches.keys().then(cacheNames => {
-      return Promise.all(
-        cacheNames.map(name => {
-          if (name !== self.CACHE_NAME) {
-            console.log(`[SW] Deleting old cache: ${name}`);
-            return caches.delete(name);
-          }
-        })
-      );
-    }).then(() => {
-      clients.claim(); // Gør, at nye versioner aktiveres straks
-    })
-  );
+  console.log('[SW] Activate event');
+  event.waitUntil(
+    caches.keys().then(cacheNames => {
+      return Promise.all(
+        cacheNames.map(name => {
+          // Sikrer, at vi kun sletter gamle versioner
+          if (name.startsWith('shopping-app-cache-v') && name !== CACHE_NAME) {
+            console.log(`[SW] Deleting old cache: ${name}`);
+            return caches.delete(name);
+          }
+        })
+      );
+    }).then(() => {
+      clients.claim(); // Tager kontrol over de eksisterende åbne klienter
+    })
+  );
 });
 
 // Fetch og cache-håndtering
 self.addEventListener('fetch', event => {
-  if (event.request.method !== 'GET') return;
-  console.log(`[SW] Fetch intercepted: ${event.request.url}`);
+  if (event.request.method !== 'GET') return;
 
-  event.respondWith(
-    caches.match(event.request, { ignoreSearch: true }).then(cachedResponse => {
-      if (cachedResponse) {
-        console.log('[SW] Serving from cache:', event.request.url);
-        return cachedResponse;
-      }
+  event.respondWith(
+    caches.match(event.request, { ignoreSearch: true }).then(cachedResponse => {
+      if (cachedResponse) {
+        return cachedResponse;
+      }
 
-      return fetch(event.request).then(networkResponse => {
-        console.log('[SW] Fetched from network:', event.request.url);
-        return caches.open(self.CACHE_NAME).then(cache => {
-          cache.put(event.request, networkResponse.clone());
-          return networkResponse;
-        });
-      }).catch(() => {
-        console.warn('[SW] Fetch failed; serving offline fallback');
-        return caches.match('/ItemsAppMultiLang/offline.html') || caches.match('/ItemsAppMultiLang/index.html');
-      });
-    })
-  );
+      return fetch(event.request).then(networkResponse => {
+        console.log('[SW] Fetched from network:', event.request.url);
+        // Forsøger kun at cache gyldige svar
+        if (!networkResponse || networkResponse.status !== 200 || networkResponse.type !== 'basic') {
+            return networkResponse;
+        }
+        
+        return caches.open(CACHE_NAME).then(cache => {
+          cache.put(event.request, networkResponse.clone());
+          return networkResponse;
+        });
+      }).catch(() => {
+        console.warn('[SW] Fetch failed; serving offline fallback');
+        // Viser offline.html eller index.html som fallback
+        return caches.match('/ItemsAppMultiLang/offline.html') || caches.match('/ItemsAppMultiLang/index.html');
+      });
+    })
+  );
 });

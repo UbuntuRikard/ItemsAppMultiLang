@@ -1,5 +1,5 @@
 /*
-This file is part of Indkøbs App - Denne app er kun på dansk her lige nu.
+This file is part of Shopping App
 Copyright (C) 2025 Rikard Svenningsen
 
 This program is free software: you can redistribute it and/or modify
