@@ -22,6 +22,29 @@ In this version, some bugs in the shopping list have been fixed, where the focus
 On some systems, it's not always easy to reload the page, so the header can now be clicked—it also acts as a reload button, although it's a bit hidden.
 When deleting a category, a warning is now shown informing you that you are deleting a category and its possible items.
 
+Version 1.2.0.0 - October 2025
+
+Google's Gemini 2.5 Flash is now the only model used, as it is better for longer code.
+You can now turn off categories in the list view. They are still used for sorting, but you can choose not to display them in the list. This makes the list more compact.
+The delete button in the list has been removed. You must now swipe left approximately a quarter of the way to reveal a red delete button, and only then is the item deleted. Swiping back before deletion allows you to cancel your attempt to delete, which should prevent accidental deletions.
+The price field in the list is now marked so that overwriting is normal.
+Settings are now saved for each store/main element. This means that the choice of category (element), whether the category is displayed, whether to show "0" or hide it, or whether to show all items, is remembered.
+
+Version 1.2.1.0 - October 2025
+Newly introduced bugs have been fixed: Errors in price display (e.g., 12 did not become 12.00, 12.1 did not become 12.10; auto-completion was not performed) and some unforeseen cosmetic issues inadvertently introduced have been addressed.
+
+Version 1.2.1.1 - October 2025
+More visual errors that arose unintentionally have been fixed.
+
+Version 1.2.1.2 - October 2025
+Again, more visual errors that arose unintentionally have been fixed.
+
+Note:  - October 2025
+Using AI without critically reviewing the code yourself can lead to errors in the code. It often happens that the code is "optimized" in an unintended way, and you end up losing something you just finished creating. Therefore, a good piece of advice when, like me, you don't truly engage with the code, is to be able to quickly restore the code that worked. This allows you to more concretely tell the AI what you want and what you don't want.
+It's clear that if you want to control your code yourself, you should create it in smaller blocks that you understand.
+I have created this code without engaging with it myself. I know HTML, CSS, and JS, but not nearly enough to see what's happening.
+I also don't know the limitations and disadvantages of how the code should be combined in HTML to work best.
+It is, therefore, the AI that has made my design work the way I wanted it to.
 License Information: This project is multilingual and created with English-based programming. The project is licensed under GNU GPL 3.0, and other developers are encouraged to build upon it and translate it into languages beyond those mentioned.
 
 Development Method: The Shopping List is created with a new approach to software development, where AI assistants like Copilot and ChatGPT help with the implementation of code. Design, structure, and functionality are defined by [Your Name], while AI helped realize the code. This method enables non-programmers to develop software by specifying requirements and testing solutions.

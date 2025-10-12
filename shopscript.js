@@ -220,6 +220,7 @@ filterSelect.onchange = () => {
 
 // =================================================================
 // FUNKTION: Opdaterer kun totalen, IKKE listen (Nødvendigt for Pris-fiks)
+// Denne funktion bruges IKKE længere i onchange, men beholdes for komplethed
 // =================================================================
 function updateTotalDisplay() {
     const store = getCurrentStore();
@@ -313,6 +314,7 @@ function renderList() {
                         priceInput.value = item.price || "";
 
                         // GEMMER DATA NÅR FOKUS MISTES (inkl. automatisk 2-decimal formatering)
+                        // ✅ ÆNDRET: Kalder renderList() for at genskabe elementet og lukke mobil-tastaturet
                         priceInput.onchange = (e) => {
                             let price = parseFloat(e.target.value.replace(",", "."));
 
@@ -322,7 +324,7 @@ function renderList() {
                             // Opdaterer feltets værdi, så den formaterede pris (med 2 decimaler) vises
                             e.target.value = item.price;
                             saveStores();
-                            updateTotalDisplay();
+                            renderList(); // ⭐ NU Genshopper vi hele listen
                         };
 
                         priceInput.onfocus = (e) => {
@@ -348,6 +350,7 @@ function renderList() {
                         };
 
                         // Håndter Enter-tasten
+                        // ✅ ÆNDRET: Fjernet blur/focus logikken
                         priceInput.onkeydown = (e) => {
                             e.stopPropagation();
 
@@ -355,16 +358,8 @@ function renderList() {
                                 e.preventDefault();
 
                                 // Udløs 'change' eventet for at gemme og formatere prisen
+                                // Da change nu kalder renderList(), lukkes tastaturet automatisk.
                                 e.target.dispatchEvent(new Event('change'));
-
-                                e.target.blur(); // Fjern fokus fra input (lukker mobil-tastaturet)
-
-                                // Skift fokus til selve listen (optimering for mobil)
-                                const listElement = document.getElementById('list');
-                                if (listElement) {
-                                    listElement.tabIndex = -1;
-                                    listElement.focus();
-                                }
                             }
                         };
 
