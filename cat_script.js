@@ -20,12 +20,14 @@ let stores = JSON.parse(localStorage.getItem("stores")) || [];
 let selectedStore = localStorage.getItem("selectedStoreCategory") || "";
 let editingCategoryName = null;
 let lastEditedCategory = null;
+let editingStoreName = null; // NY VARIABEL: Holder navnet på butikken, der redigeres
 
 const storeSelect = document.getElementById("storeSelect");
 const categoryInput = document.getElementById("categoryName");
 const newStoreInput = document.getElementById("newStoreName");
 const categoryList = document.getElementById("categoryList");
 const categoryBtn = document.getElementById("categoryBtn");
+const editStoreBtn = document.getElementById("editStoreBtn"); // NYT: Hent knap-elementet
 
 function saveStores() {
   localStorage.setItem("stores", JSON.stringify(stores));
@@ -39,6 +41,35 @@ function updateCategoryButtonText() {
   categoryBtn.textContent = translate(
     editingCategoryName ? "Update Category" : "Add Category"
   );
+}
+
+// NY FUNKTION: Henter det første eller sidste ord fra en oversættet streng (til dynamisk knaptekst)
+function getWord(key, position) {
+  const text = translate(key) || key;
+  const words = text.split(/\s+/);
+  if (position === 'first') return words[0];
+  if (position === 'last') return words[words.length - 1];
+  return text;
+}
+
+// NY FUNKTION: Opdaterer teksten på Edit/Update Store knappen baseret på tilstand
+function updateStoreButtonText() {
+  if (!editStoreBtn) return;
+  
+  // Hent orddele fra eksisterende oversættelser
+  const storeWord = getWord("Add Store", 'last'); // F.eks. "Store" / "butik"
+  
+  if (editingStoreName) {
+    // TILSTAND: Opdatering. Tekst: Første ord i "Update Category" + Sidste ord i "Add Store"
+    const updateWord = getWord("Update Category", 'first');
+    editStoreBtn.textContent = `${updateWord} ${storeWord}`;
+    // Farveændring fjernet her
+  } else {
+    // TILSTAND: Redigering. Tekst: "Edit" + Sidste ord i "Add Store"
+    const editWord = translate("Edit");
+    editStoreBtn.textContent = `${editWord} ${storeWord}`;
+    // Farveændring fjernet her
+  }
 }
 
 function loadStores() {
@@ -73,12 +104,19 @@ function changeStore() {
   selectedStore = storeSelect.value;
   localStorage.setItem("selectedStoreCategory", selectedStore);
   editingCategoryName = null;
+  editingStoreName = null; // Nulstil butiksredigeringstilstand
   categoryInput.value = "";
+  newStoreInput.value = ""; // Ryd inputfeltet for butiksnavn
   updateCategoryButtonText();
+  updateStoreButtonText(); // NYT KALD
   renderCategories();
 }
 
 function addStore() {
+  // Nulstil redigeringstilstanden, hvis man vælger at tilføje en ny butik
+  editingStoreName = null; 
+  updateStoreButtonText();
+
   const name = newStoreInput.value.trim();
   if (name === "") return alert(domain_label() + upcase(translate("store_empty_alert")));
   if (stores.find(b => b.name === name)) return alert(domain_label() + upcase(translate("store_dub")));
@@ -86,6 +124,8 @@ function addStore() {
   newStoreInput.value = "";
   saveStores();
   loadStores();
+  storeSelect.value = name; // Vælg den nye butik
+  changeStore(); // Opdater UI
 }
 
 function deleteStore() {
@@ -97,6 +137,53 @@ function deleteStore() {
   saveStores();
   loadStores();
   renderCategories();
+  editingStoreName = null; // Sikre nulstilling efter sletning
+  updateStoreButtonText();
+}
+
+// NY FUNKTION: Håndterer redigeringstilstand og opdatering af butiksnavn
+function editOrUpdateStore() {
+  if (!selectedStore) {
+    alert(domain_label() + upcase(translate("store_select")));
+    return;
+  }
+  const store = stores.find(b => b.name === selectedStore);
+  if (!store) return;
+
+  if (editingStoreName) {
+    // TILSTAND: Opdater Butik (Knaptekst er "Update Store")
+    const newName = newStoreInput.value.trim();
+    if (newName === "") return alert(domain_label() + upcase(translate("store_empty_alert")));
+    
+    // Tjek for duplikatnavne, undtagen det nuværende navn
+    const isDuplicate = stores.some(b => b.name === newName && b.name !== editingStoreName);
+    if (isDuplicate) return alert(domain_label() + upcase(translate("store_dub")));
+    
+    // 1. Opdater navn i array
+    store.name = newName;
+    
+    // 2. Opdater localStorage og state
+    localStorage.setItem("selectedStoreCategory", newName);
+    selectedStore = newName;
+
+    // 3. Nulstil tilstand
+    editingStoreName = null;
+    newStoreInput.value = "";
+    
+    // 4. Opdater UI
+    saveStores();
+    loadStores();
+    storeSelect.value = newName; // Sørg for at dropdown er på det nye navn
+    renderCategories();
+    
+  } else {
+    // TILSTAND: Rediger Butik (Knaptekst er "Edit Store")
+    editingStoreName = selectedStore;
+    newStoreInput.value = selectedStore; // Sæt nuværende navn i skriveboksen
+    newStoreInput.focus();
+  }
+
+  updateStoreButtonText(); // Opdater knapteksten i begge tilfælde
 }
 
 function addOrUpdateCategory() {

@@ -1,23 +1,5 @@
 <!DOCTYPE html>
 <html lang="en">
-<!--
-This file is part of Indkøbs App - Denne app er kun på dansk her lige nu.
-Copyright (C) 2025 Rikard Svenningsen
-
-This program is free software: you can redistribute it and/or modify
-it under the terms of the GNU General Public License as published by
-the Free Software Foundation, either version 3 of the License, or
-(at your option) any later version.
-
-This program is distributed in the hope that it will be useful,
-but WITHOUT ANY WARRANTY; without even the implied warranty of
-MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
-GNU General Public License for more details.
-
-You should have received a copy of the GNU General Public License
-along with this program. If not, see <https://www.gnu.org/licenses/>.
--->
-	
 <head>
   <meta charset="UTF-8" />
   <title data-i18n="Heading">Manage Categories</title>
@@ -32,17 +14,15 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 <body>
   <div class="header-container">
     <button class="info-btn" onclick="window.location.href='about_' + currentLang + '.html'">❗</button>
-	<!-- 🔄 Reload-ikon venstre -->
-	<button class="reload-btn" onclick="hardReload()" style="background: white; border: none; width: 40px; padding: 0; cursor: pointer;">
-		<img src="reload.png" alt="Reload" class="icon">
-	</button>
+    <button class="reload-btn" onclick="hardReload()" style="background: white; border: none; width: 40px; padding: 0; cursor: pointer;">
+        <img src="reload.png" alt="Reload" class="icon">
+    </button>
 
-    <h1 data-i18n="Heading">Categories</h1> 
-	</button>
-	<!-- 🔄 Reload-ikon højre -->
-	<button class="reload-btn" onclick="hardReload()" style="background: white; border: none; width: 40px; padding: 0; cursor: pointer;">
-		<img src="reload.png" alt="Reload" class="icon">
-	</button>
+    <h1 data-i18n="Heading">Categories</h1>    
+    </button>
+    <button class="reload-btn" onclick="hardReload()" style="background: white; border: none; width: 40px; padding: 0; cursor: pointer;">
+        <img src="reload.png" alt="Reload" class="icon">
+    </button>
     <button class="help-btn" onclick="window.location.href='helpadm_' + currentLang + '.html'">❓</button>
   </div>
 
@@ -53,6 +33,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
     <input id="newStoreName" type="text" data-i18n-placeholder="New store name" placeholder="New store name" />
     <div class="flex-row">
       <button data-i18n="Add Store" onclick="addStore()">Add Store</button>
+      <button id="editStoreBtn" onclick="editOrUpdateStore()"></button>
       <button data-i18n="Delete Store" onclick="deleteStore()">Delete Store</button>
     </div>
     <div class="flex-row">
@@ -72,13 +53,13 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
   </div>
 
   <ul id="categoryList"></ul>
-	<script>
-	function hardReload() {
-		const url = new URL(window.location.href);
-		url.searchParams.set('_reload', Date.now()); // ny parameter tvinger ny hentning
-		window.location.href = url.toString();
-	}
-	</script>
+    <script>
+    function hardReload() {
+        const url = new URL(window.location.href);
+        url.searchParams.set('_reload', Date.now()); // ny parameter tvinger ny hentning
+        window.location.href = url.toString();
+    }
+    </script>
 
   <script src="cat_script.js" defer></script>
   <script src="lang_cat.js" defer></script>

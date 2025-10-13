@@ -41,6 +41,10 @@ function applyTranslations() {
   if (typeof updateCategoryButtonText === "function") {
     updateCategoryButtonText();
   }
+  
+  if (typeof updateStoreButtonText === "function") { // NYT KALD: Sætter korrekt butiksknaptekst efter oversættelse
+    updateStoreButtonText();
+  }
 
   if (typeof applyTranslations_ === "function") {
     applyTranslations_();
@@ -53,10 +57,10 @@ document.addEventListener("DOMContentLoaded", () => {
   fetch("lang.json")
     .then((res) => res.json())
     .then((translations) => {
-		const cat = translations[lang]?.cat || {};
-		const warning = translations[lang]?.warning || {};
-		catLang = { ...cat, ...warning };
-		applyTranslations();
+        const cat = translations[lang]?.cat || {};
+        const warning = translations[lang]?.warning || {};
+        catLang = { ...cat, ...warning };
+        applyTranslations();
 
       if (typeof loadStores === "function") {
         loadStores();

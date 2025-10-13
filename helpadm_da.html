@@ -13,46 +13,45 @@
 Det er her, man bestemmer hvilke butikker eller elementer, der skal indeholde dine data og lister.
 </p>
 <p>
-Hvis udgangspunktet er en butik, du handler i, så kan du lave <b>kategorier</b>, der enten giver<br>
-dig en måde at gå gennem butikken på, så man ikke skal bevæge sig frem og tilbage mere<br>
+Hvis udgangspunktet er en butik, du handler i, så kan du lave <b>kategorier</b>, der enten giver
+dig en måde at gå gennem butikken på, så man ikke skal bevæge sig frem og tilbage mere
 end højest nødvendigt. Altså optimer den tid, du skal bruge på at komme gennem butikken.
 </p>
 <p>
-Det kan også bare være en slags gruppering af varer. Det vil være lidt det samme, men<br>
+Det kan også bare være en slags gruppering af varer. Det vil være lidt det samme, men
 stadig være en måde at skabe overblik over dit indkøb.<br>
 Mange butikker, supermarkeder og byggemarkeder har ofte stand- og reolplacering, der<br>
 kan bruges til din kategori.
 </p>
 <p>
-En måde at tvinge en bestemt rækkefølge på din kategori vil være at bruge et to-cifret<br>
+En måde at tvinge en bestemt rækkefølge på din kategori vil være at bruge et to-cifret
 nummer foran din kategori som f.eks.:
 </p>
 Kategori:<br>
 01 Grønsager<br>
 02 Brød
 <p>
-Du kan <b>ikke redigere butiks navn / element</b>. Det er ikke lavet som en mulighed i denne<br>
-her version.<br>
+Du kan <b>redigere butiks navn / element</b>. Ved at rykke på rediger butik<br>
 Du kan <b>redigere kategori / element</b> ved at trykke på elementet i listen.
 </p>
 
 <p>
-Hvis du <b>sletter en butik / element</b>, som altså er hovedelementet i denne datastruktur, så<br>
-forsvinder <b>alle data i det element</b> (dvs. varer og kategorier) bliver slettet. Hvis du trykker<br>
+Hvis du <b>sletter en butik / element</b>, som altså er hovedelementet i denne datastruktur, så
+forsvinder <b>alle data i det element</b> (dvs. varer og kategorier) bliver slettet. Hvis du trykker
 på slet, så bliver du advaret og kan fortryde.<br>
-Sletter du en <b>kategori</b> i en butik, så sletter du også <b>alle varer i den kategori</b>. Her gælder<br>
+Sletter du en <b>kategori</b> i en butik, så sletter du også <b>alle varer i den kategori</b>. Her gælder
 det samme, du kan fortryde, inden du sletter.<br>
 Hvis du sletter, så er data <b>definitivt væk</b>.
 </p>
 
 <p>
-Denne APP er lavet med udgangspunkt i at lave en indkøbs APP, men den kan altså også<br>
-være god til andre ting, hvor man har brug for lister. Det kan være gave- og/eller de så<br>
+Denne APP er lavet med udgangspunkt i at lave en indkøbs APP, men den kan altså også
+være god til andre ting, hvor man har brug for lister. Det kan være gave- og/eller de så
 kaldte To Do lister.
 </p>
 
 <p>
-Du skal være opmærksom på, at en PWA APP som denne her ofte vil være knyttet til en<br>
+Du skal være opmærksom på, at en PWA APP som denne her ofte vil være knyttet til en
 browser. For smart phones er der denne her sammenhæng:
 <ul>
   <li><b>Android</b> = Chrome browser</li>
@@ -73,12 +72,12 @@ For tablet og standard computer:
 </p>
 
 <p>
-Hvorfor skal man så være opmærksom på det? Jo, for hvis du <b>sletter alle Cache Data</b> for<br>
-den pågældende browser, <b>kan dine data i denne APP også forsvinde</b>. Derfor kan man<br>
-selvfølgelig lave en <b>backup af data</b> ved at <b>eksportere</b> data og efterfølgende lave en<br>
-<b>import</b>, efter at man har slettet Cache data. Dette er ikke noget, man gør, medmindre man<br>
-oplever problemer med hjemmesider, der ikke fungerer som de plejer. Så kan det være<br>
-nødvendigt at slette Cache Data. Så det skal man altså lige huske, inden man udfører slet<br>
+Hvorfor skal man så være opmærksom på det? Jo, for hvis du <b>sletter alle Cache Data</b> for
+den pågældende browser, <b>kan dine data i denne APP også forsvinde</b>. Derfor kan man
+selvfølgelig lave en <b>backup af data</b> ved at <b>eksportere</b> data og efterfølgende lave en
+<b>import</b>, efter at man har slettet Cache data. Dette er ikke noget, man gør, medmindre man
+oplever problemer med hjemmesider, der ikke fungerer som de plejer. Så kan det være
+nødvendigt at slette Cache Data. Så det skal man altså lige huske, inden man udfører slet
 Cache Data. Men det er altså sjældent, det er en ting, man gør.
 </p>
 
@@ -91,17 +90,17 @@ Helt i toppen finder vi de samme ting som i APP'ens hovedmodul.
 Efterfølgende knapper og tekstfelter er:
 </p>
 <p>
-En <b>butik / element vælger</b>. Hvis der ikke er noget at vælge, skal man til næste felt. Her<br>
-kan man skrive et butiks navn eller et element, og derefter trykke <b>tilføj butik</b>.<br>
-Knappen lige til højre for den kan man <b>slette butikken eller elementet</b> igen. Det er den<br>
-valgte butik / element, der bliver slettet. Her skal man huske, at alt hvad dette element<br>
+En <b>butik / element vælger</b>. Hvis der ikke er noget at vælge, skal man til næste felt. Her
+kan man skrive et butiks navn eller et element, og derefter trykke <b>tilføj butik</b>.
+Knappen lige til højre for den kan man <b>slette butikken eller elementet</b> igen. Det er den
+valgte butik / element, der bliver slettet. Her skal man huske, at alt hvad dette element
 indeholder af varer og kategorier bliver slettet. Man bliver bedt om at bekræfte sletning.
 </p>
 
 <p>
 Så er der en linje med tre knapper: <b>eksport, sprog og import</b>.<br>
 <ul>
-  <li><b>Eksport</b> bruges til at trække data ud af denne APP. Det kommer ud som en store.json fil.<br>
+  <li><b>Eksport</b> bruges til at trække data ud af denne APP. Det kommer ud som en store.json fil.
     Data forsvinder ikke fra APP ved denne operation.</li>
   <li>Hvis du laver en <b>import</b> af en anden store.json fil, vil den overskrive data i denne APP.</li>
   <li>Du kan med den midterste knap vælge <b>sprog</b>. Der er i alt 7 sprog, der kan vælges.</li>
@@ -109,17 +108,17 @@ Så er der en linje med tre knapper: <b>eksport, sprog og import</b>.<br>
 </p>
 
 <p>
-Lige under dem er der et skrivefelt til at angive en <b>ny kategori eller element navn</b>. Når<br>
-feltet er udfyldt, og der i øvrigt er valgt en overordnet butik / element, så kan kategorien<br>
+Lige under dem er der et skrivefelt til at angive en <b>ny kategori eller element navn</b>. Når
+feltet er udfyldt, og der i øvrigt er valgt en overordnet butik / element, så kan kategorien
 gemmes. Den vil så kunne ses på listen under knappen.
 </p>
 <p>
 Under denne tilføj knap er der en <b>tilbage knap</b>. Den bringer dig tilbage til denne APP's hovedmodul.
 </p>
 <p>
-Listen lige under er listen over de elementer / kategorier, der er i hver hoved element /<br>
+Listen lige under er listen over de elementer / kategorier, der er i hver hoved element /
 butik.<br>
-Ved at trykke på et element / kategori kan man <b>ændre navnet</b> for elementet og trykke på<br>
+Ved at trykke på et element / kategori kan man <b>ændre navnet</b> for elementet og trykke på
 <b>opdater knappen</b>, som før hed tilføj.
 </p>
 <p>
@@ -129,15 +128,15 @@ element, så du kan fortryde.
 </p>
 
 <p>
-Bemærk, der veksles meget mellem <b>butik / kategori / element</b>. Det er fordi, det lige så<br>
-godt kan være det ene eller det andet, så det er komplet valgfrit, hvad man kalder disse<br>
-”elementer”. Det gør også denne APP mere anvendelig, selvom der sikkert kan være<br>
+Bemærk, der veksles meget mellem <b>butik / kategori / element</b>. Det er fordi, det lige så
+godt kan være det ene eller det andet, så det er komplet valgfrit, hvad man kalder disse
+”elementer”. Det gør også denne APP mere anvendelig, selvom der sikkert kan være
 begrænsninger.
 </p>
 
 <p>
-Når man har oprettet et element i dette modul, og så trykker på tilbage knappen, så er<br>
-man nødt til at trykke på <b>genindlæs knappen</b> i toppen (den lille cirkel med pil), så de<br>
+Når man har oprettet et element i dette modul, og så trykker på tilbage knappen, så er
+man nødt til at trykke på <b>genindlæs knappen</b> i toppen (den lille cirkel med pil), så de
 nye data indlæses.
 </p>
 

@@ -34,10 +34,14 @@ Version 1.2.1.0 - October 2025
 Newly introduced bugs have been fixed: Errors in price display (e.g., 12 did not become 12.00, 12.1 did not become 12.10; auto-completion was not performed) and some unforeseen cosmetic issues inadvertently introduced have been addressed.
 
 Version 1.2.1.1 - October 2025
+Update of serviceworker to force APP update when new version is detected
 More visual errors that arose unintentionally have been fixed.
 
-Version 1.2.1.2 - October 2025
+Version 1.2.1.2 - 1.2.1.4 October 2025
 Again, more visual errors that arose unintentionally have been fixed.
+
+Version 1.2.1.5 - October
+Thange in administrator module. Now edit possible of Store name 
 
 Note:  - October 2025
 Using AI without critically reviewing the code yourself can lead to errors in the code. It often happens that the code is "optimized" in an unintended way, and you end up losing something you just finished creating. Therefore, a good piece of advice when, like me, you don't truly engage with the code, is to be able to quickly restore the code that worked. This allows you to more concretely tell the AI what you want and what you don't want.
