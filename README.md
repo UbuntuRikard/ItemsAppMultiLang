@@ -12,11 +12,11 @@ Welcome to **Shopping List**, a **Progressive Web App (PWA)** designed to help y
 ✅ **Lightweight & fast** – Optimized for performance and usability across all devices.  
 
 ## 🔗 Live Demo  
-Try the app here: **[Shopping List PWA](https://ubunturikard.github.io/ItemsAppMultiLang/index.html)**  
+Try the app here: **[Shopping List PWA](https://ubunturikard.codeberg.page/ItemsAppMultiLang/index.html)**  
 
 ## 📦 Installation  
 1️⃣ Open **Chrome, Edge, or Safari** on your device.  
-2️⃣ Go to **[Shopping List PWA](https://ubunturikard.github.io/ItemsAppMultiLang/index.html)**.  
+2️⃣ Go to **[Shopping List PWA](https://ubunturikard.codeberg.page/ItemsAppMultiLang/index.html)**.  
 3️⃣ Add to your home screen for a **native app-like experience**.  
 
 ## 🛠 Development & AI Contribution  
@@ -31,5 +31,5 @@ Feel free to use, modify, and distribute under the license terms.
 Got ideas or suggestions? Feel free to **fork the repo, open issues**, or reach out!  
 📩 Contact: **Rikard Svenningsen** – ubuntu @ svenningsen.dk  
 
-## ⭐ GitHub Repo  
-Check out the full project here: **[Shopping List on GitHub](https://github.com/UbuntuRikard/ItemsAppMultiLang)**  
+## ⭐ Codeberg Repo  
+Check out the full project here: **[Shopping List on Codeberg](https://codeberg.org/ubunturikard/ItemsAppMultiLang)**  
